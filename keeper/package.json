@@ -63,7 +63,7 @@
     "@chainsafe/libp2p-yamux": "^7.0.4",
     "@libp2p/bootstrap": "^11.0.47",
     "@libp2p/identify": "^3.0.39",
-    "@libp2p/kad-dht": "^15.1.11",
+    "@libp2p/kad-dht": "^16.2.6",
     "@libp2p/ping": "^2.0.37",
     "@libp2p/tcp": "^10.1.19",
     "@libp2p/websockets": "^9.2.19",
