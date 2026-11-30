@@ -149,8 +149,9 @@ class KeyManager {
     return registered.length === 1 ? registered[0] : registered;
   }
 
-  async createKey({ keyId, algorithm } = {}) {
-    assertNoPlaintextKeys({ keyId, algorithm }, 'KeyManager.createKey');
+  async createKey(options = {}) {
+    assertNoPlaintextKeys(options, 'KeyManager.createKey');
+    const { keyId, algorithm } = options;
     const res = await this.hsm.generateKey({ keyId, algorithm });
     assertNoPlaintextKeys(res, 'HSM provider response');
 

@@ -1,10 +1,16 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useId } from "react";
+import React, { useState, useEffect, useMemo, useId, useRef, useCallback } from "react";
 import {
   useWalletOptional,
   TrackedTransaction,
 } from "@/app/context/WalletContext";
+import {
+  RateLimitEvent,
+  subscribeRateLimit,
+  cancelCurrentRateLimit,
+  isRateLimitActive,
+} from "../lib/api/tasks";
 
 export interface TransactionToastsProps {
   customTransactions?: TrackedTransaction[];
@@ -106,17 +112,15 @@ export function TransactionToasts({
     }
   };
 
-  if (!transactions || transactions.length === 0) {
-    return null;
-  }
-
   return (
     <>
+      <RateLimitToast />
       {/* TRANSACTION TOASTS TRAY (Bottom-right) */}
-      <div
-        data-testid="transaction-toasts-container"
-        className={`fixed bottom-5 right-5 z-40 flex flex-col gap-3 max-w-sm w-full pointer-events-auto ${className}`}
-      >
+      {transactions && transactions.length > 0 && (
+        <div
+          data-testid="transaction-toasts-container"
+          className={`fixed bottom-5 right-5 z-40 flex flex-col gap-3 max-w-sm w-full pointer-events-auto ${className}`}
+        >
         {transactions.map((tx) => {
           const elapsedSeconds = Math.max(
             0,
@@ -214,6 +218,7 @@ export function TransactionToasts({
           );
         })}
       </div>
+      )}
 
       {/* INTERACTIVE FEE ESCALATION (RBF / GAS BUMP) MODAL */}
       {activeSpeedUpTx && (
@@ -387,15 +392,6 @@ export function TransactionToasts({
   );
 }
 
-export default TransactionToasts;
-import React, { useEffect, useState, useRef, useCallback } from "react";
-import {
-  RateLimitEvent,
-  subscribeRateLimit,
-  cancelCurrentRateLimit,
-  isRateLimitActive,
-} from "../lib/api/tasks";
-
 export interface ToastItem {
   id: string;
   type: "info" | "success" | "warning" | "error" | "ratelimit";
@@ -457,7 +453,7 @@ export function useRageClickPrevention(thresholdMs = 400, maxClicks = 3) {
   return { isBlocked, guardClick };
 }
 
-export function TransactionToasts() {
+export function RateLimitToast() {
   const [rateLimit, setRateLimit] = useState<RateLimitEvent | null>(null);
   const [remainingMs, setRemainingMs] = useState<number>(0);
   const [rageClickCount, setRageClickCount] = useState<number>(0);

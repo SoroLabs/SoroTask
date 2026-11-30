@@ -3,8 +3,8 @@ import {
   Account,
   Contract,
   xdr,
-} from "@stellar/stellar-sdk/base";
-import * as rpc from "@stellar/stellar-sdk/rpc";
+  rpc,
+} from "@stellar/stellar-sdk";
 import { signTransaction } from "@stellar/freighter-api";
 import { EXPECTED_NETWORK_PASSPHRASE } from "./wallet";
 import { SorobanContractError } from "@/src/lib/errors/contractErrors";

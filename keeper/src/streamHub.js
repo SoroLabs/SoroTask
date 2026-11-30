@@ -324,7 +324,7 @@ class StreamHub extends EventEmitter {
       const client = {
         kind: 'sse',
         res,
-        topics,
+        topics: new Set(),
         queue: [],
         queueBytes: 0,
         blocked: false,

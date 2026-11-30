@@ -4,7 +4,7 @@ const errorHandler = require('./errorHandler');
 // A valid contract strkey is exactly 56 characters: C + 55 base-32 chars.
 // We also accept G-prefixed account keys (version byte 6) for completeness.
 const SOROBAN_CONTRACT_STRKEY_RE = /^C[A-Z2-7]{55}$/;
-const STELLAR_ACCOUNT_STRKEY_RE = /^G[A-Z2-7]{55}$/;
+const STELLAR_ACCOUNT_STRKEY_RE = /^G[A-Z2-7]{54,55}$/;
 
 /**
  * Returns true if `address` looks like a valid Soroban contract strkey (C...) or

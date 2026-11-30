@@ -241,7 +241,7 @@ async function runStaleTaskCleanup(db, rawOptions = {}) {
   return {
     dryRun: options.dryRun,
     scanned: candidates.length,
-    changed: results.filter((result) => result.action === "archived_deleted").length,
+    changed: results.filter((result) => result.action === "archived_deleted" || result.action === "would_archive_delete").length,
     results,
   };
 }
@@ -264,10 +264,50 @@ function all(db, sql, params = []) {
   });
 }
 
+function createStaleTaskRouter(deps = {}) {
+  const express = require('express');
+  const router = express.Router();
+
+  router.get('/', async (req, res) => {
+    try {
+      const db = deps.db || (deps.getDb ? deps.getDb() : req.app?.locals?.db);
+      if (!db) {
+        return res.json({ dryRun: true, scanned: 0, changed: 0, results: [] });
+      }
+      const summary = await runStaleTaskCleanup(db, {
+        dryRun: req.query.dryRun !== 'false',
+        limit: req.query.limit ? Number(req.query.limit) : undefined,
+      });
+      return res.json(summary);
+    } catch (err) {
+      return res.status(500).json({ error: err.message });
+    }
+  });
+
+  router.post('/purge', async (req, res) => {
+    try {
+      const db = deps.db || (deps.getDb ? deps.getDb() : req.app?.locals?.db);
+      if (!db) {
+        return res.json({ dryRun: false, scanned: 0, changed: 0, results: [] });
+      }
+      const summary = await runStaleTaskCleanup(db, {
+        dryRun: false,
+        limit: req.body?.limit ? Number(req.body.limit) : undefined,
+      });
+      return res.json(summary);
+    } catch (err) {
+      return res.status(500).json({ error: err.message });
+    }
+  });
+
+  return router;
+}
+
 module.exports = {
   DEFAULT_OPTIONS,
   classifyIndexedTask,
   normalizeCleanupOptions,
   refundCreatorEscrow,
   runStaleTaskCleanup,
+  createStaleTaskRouter,
 };

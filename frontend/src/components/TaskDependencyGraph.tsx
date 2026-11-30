@@ -163,7 +163,7 @@ function TaskDependencyGraphInner({
       {/* Selected task execution history inspection panel */}
       {selectedTask && (
         <div
-          data-testid="graph-selected-task-history"
+          data-testid="graph-selected-task"
           className="rounded-xl border border-neutral-700/80 bg-neutral-900/90 p-4 shadow-xl"
         >
           <div className="flex items-start justify-between border-b border-neutral-800 pb-3">
@@ -182,7 +182,7 @@ function TaskDependencyGraphInner({
               type="button"
               onClick={() => selectTask(null)}
               className="rounded-md p-1 text-neutral-400 hover:bg-neutral-800 hover:text-neutral-100"
-              aria-label="Close execution inspector"
+              aria-label="Clear selection"
             >
               ✕
             </button>

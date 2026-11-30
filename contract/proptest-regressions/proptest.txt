@@ -6,3 +6,4 @@
 # everyone who runs the test benefits from these saved cases.
 cc e57a007ad40607cd0863e62251c7620dba335242552a9aa4a268548e0e9f558a # shrinks to actions = [true]
 cc c5d8c98e971628e46bf4e0a34c73baa96fd3a6f3be60d7138446b4b41eb91f99 # shrinks to operations = [(false, 1)]
+cc 00ba303f35b6beca49f3c4eb3d7581cb9a09cc35919ae80305a8ec22a9e4fc09 # shrinks to amount = 170141183460469231731687303715884105726, rate_bps = 333, exec_count = 0

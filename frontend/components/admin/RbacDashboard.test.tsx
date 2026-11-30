@@ -52,7 +52,7 @@ describe("RbacDashboard", () => {
     expect(screen.getAllByText("1/2 approvals")).toHaveLength(2);
     expect(screen.getByText("Operator delegation requested for GDELEGATE…KEY")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Approve delegation ticket-/ }));
+    fireEvent.click(screen.getAllByRole("button", { name: /Approve delegation ticket-/ })[0]);
 
     expect(screen.getAllByText("2/2 approvals")).toHaveLength(2);
     expect(screen.getByText("Operator delegation approved for GDELEGATE…KEY")).toBeInTheDocument();

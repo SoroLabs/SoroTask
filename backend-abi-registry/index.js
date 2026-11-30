@@ -157,7 +157,7 @@ async function fetchWasmFromRpc(contractId, rpcUrl) {
 
 const { TaskFlowGraph } = require('./taskFlowGraph');
 const { validateEnv } = require('./envValidator');
-const { createSigner } = require('./signer');main
+const { createSigner } = require('./signer');
 
 class ABIRegistryService {
   constructor(options = {}) {
@@ -343,9 +343,9 @@ class ABIRegistryService {
   }
 }
 
-module.exports = new ABIRegistryService();
-module.exports.jsonRpcPost = jsonRpcPost;
-module.exports.fetchWasmFromRpc = fetchWasmFromRpc;
-module.exports.buildContractCodeLedgerKey = buildContractCodeLedgerKey;
+const defaultService = new ABIRegistryService({ signerConfig: { networkPassphrase: process.env.NETWORK_PASSPHRASE || process.env.NETWORK_PASSTHRAPE || process.env.STELLAR_NETWORK_PASSPHRASE || process.env.STELLAR_NETWORK_PASSTHRAPE } });
+defaultService.jsonRpcPost = jsonRpcPost;
+defaultService.fetchWasmFromRpc = fetchWasmFromRpc;
+defaultService.buildContractCodeLedgerKey = buildContractCodeLedgerKey;
 
-module.exports = new ABIRegistryService({ signerConfig: { networkPassphrase: process.env.NETWORK_PASSPHRASE || process.env.NETWORK_PASSTHRAPE || process.env.STELLAR_NETWORK_PASSPHRASE || process.env.STELLAR_NETWORK_PASSTHRAPE } });
+module.exports = defaultService;

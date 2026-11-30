@@ -204,7 +204,7 @@ fn get_participant_index(state: &ChannelState, who: &Address) -> Option<u32> {
 /// For this implementation, we perform a simplified check.
 fn verify_merkle_proof(env: &Env, root: &BytesN<32>, proof: &MerkleProof) -> bool {
     let mut leaf_data = Bytes::from_slice(env, b"SoroTaskMerkleLeafV1");
-    leaf_data.append(&proof.leaf);
+    leaf_data.append(proof.leaf.as_bytes());
     let mut current = env.crypto().sha256(&leaf_data).to_bytes();
     let mut index = proof.leaf_index;
     let mut i = 0;
@@ -212,11 +212,11 @@ fn verify_merkle_proof(env: &Env, root: &BytesN<32>, proof: &MerkleProof) -> boo
         let sibling = proof.proof.get(i).unwrap();
         let mut node = Bytes::from_slice(env, b"SoroTaskMerkleNodeV1");
         if (index & 1) == 0 {
-            node.append(&current);
-            node.append(&sibling);
+            node.append(current.as_bytes());
+            node.append(sibling.as_bytes());
         } else {
-            node.append(&sibling);
-            node.append(&current);
+            node.append(sibling.as_bytes());
+            node.append(current.as_bytes());
         }
         current = env.crypto().sha256(&node).to_bytes();
         index >>= 1;
@@ -300,7 +300,7 @@ pub fn open_merkle_channel(
     // Create Merkle channel state
     let merkle_state = MerkleChannelState {
         base: base_state,
-        merkle_root: initial_merkle_root,
+        merkle_root: initial_merkle_root.clone(),
         substate_counter: 0,
         challenge_deadline: 0,
         unilateral_exit_pending: false,
@@ -331,7 +331,7 @@ pub fn open_merkle_channel(
 /// we use a simplified approach: root = sha256(channel_id || nonce || balances).
 fn calculate_merkle_root(env: &Env, balances: &Vec<i128>, channel_id: u64) -> BytesN<32> {
     // Simplified: hash the concatenated balance data
-    let mut data = Bytes::from_slice(env, &channel_id.to_xdr(env));
+    let mut data = channel_id.to_xdr(env);
 
     let mut i = 0;
     while i < balances.len() {
@@ -392,7 +392,7 @@ pub fn submit_closing_state(
             .get(i)
             .unwrap_or_else(|| panic_with_error!(env, Error::ChannelInvalidSignature));
 
-        let idx = get_participant_index(base, signer)
+        let idx = get_participant_index(base, &signer)
             .unwrap_or_else(|| panic_with_error!(env, Error::Unauthorized));
         let public_key = base
             .public_keys
@@ -401,7 +401,7 @@ pub fn submit_closing_state(
 
         let payload = receipt_payload(env, channel_id, nonce, &state_hash);
         env.crypto()
-            .ed25519_verify(&public_key, &payload, signature);
+            .ed25519_verify(&public_key, &payload, &signature);
 
         i += 1;
     }
@@ -411,7 +411,7 @@ pub fn submit_closing_state(
     base.nonce = nonce;
 
     let new_merkle_root = calculate_merkle_root(env, &balances, channel_id);
-    merkle_state.merkle_root = new_merkle_root;
+    merkle_state.merkle_root = new_merkle_root.clone();
     merkle_state.substate_counter += 1;
 
     // Create new sub-state
@@ -506,7 +506,7 @@ pub fn initiate_unilateral_exit(
     base.status = ChannelStatus::Closing;
 
     let new_merkle_root = calculate_merkle_root(env, &balances, channel_id);
-    merkle_state.merkle_root = new_merkle_root;
+    merkle_state.merkle_root = new_merkle_root.clone();
     merkle_state.substate_counter += 1;
     merkle_state.unilateral_exit_pending = true;
 
@@ -518,7 +518,7 @@ pub fn initiate_unilateral_exit(
         channel_id,
         nonce,
         balances,
-        merkle_root: new_merkle_root,
+        merkle_root: new_merkle_root.clone(),
         created_at: now,
     };
     save_substate(env, &substate);
@@ -597,7 +597,7 @@ pub fn challenge_unilateral_exit(
     base.nonce = nonce;
 
     let new_merkle_root = calculate_merkle_root(env, &balances, channel_id);
-    merkle_state.merkle_root = new_merkle_root;
+    merkle_state.merkle_root = new_merkle_root.clone();
     merkle_state.substate_counter += 1;
     merkle_state.challenge_deadline = now.saturating_add(MERKLE_CHALLENGE_WINDOW_SECONDS);
 
@@ -606,7 +606,7 @@ pub fn challenge_unilateral_exit(
         channel_id,
         nonce,
         balances,
-        merkle_root: new_merkle_root,
+        merkle_root: new_merkle_root.clone(),
         created_at: now,
     };
     save_substate(env, &substate);
@@ -1250,7 +1250,7 @@ pub fn execute_merkle_single_step(
     data.append(&step.instruction.to_xdr(env));
     data.append(&step.participant.to_xdr(env));
     data.append(&step.amount.to_xdr(env));
-    data.append(&proof.leaf);
+    data.append(proof.leaf.as_bytes());
     let computed = env.crypto().sha256(&data).to_bytes();
     let honest = computed == post_claim && post_claim == step.claimed_post_root;
     pay_resolution(env, &mut c, honest);

@@ -16,17 +16,20 @@
 
 "use client";
 
-import React, { createContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useState, useEffect, useCallback, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   DEFAULT_LOCALE,
   SUPPORTED_LOCALES,
-  getStoredLocalePreference,
+  getStoredLocale,
   saveLocale,
   detectLocale,
   LOCALE_STORAGE_KEY,
+  isRtlLocale,
+  getTextDirection,
   type Locale,
 } from '@/i18n';
-import { getTextDirection as getDirection } from '@/i18n/formatting';
+import { loadDictionary, type Dictionary } from '@/i18n/loader';
 
 interface LocaleContextType {
   locale: Locale;
@@ -105,12 +108,16 @@ export function LocaleProvider({
     if (!SUPPORTED_LOCALES.includes(newLocale)) return;
     if (newLocale === locale) return;
 
-      if (typeof document !== 'undefined') {
-        document.documentElement.lang = newLocale;
-        document.documentElement.dir = getDirection(newLocale);
-      }
+    setLocaleState(newLocale);
+    saveLocale(newLocale);
+
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = newLocale;
+      document.documentElement.dir = getTextDirection(newLocale);
     }
-    router.refresh();
+    if (router && typeof router.refresh === 'function') {
+      router.refresh();
+    }
   }, [locale, router]);
 
   const direction = getTextDirection(locale);
@@ -132,7 +139,7 @@ export function LocaleProvider({
       return;
     }
     document.documentElement.lang = locale;
-    document.documentElement.dir = getDirection(locale);
+    document.documentElement.dir = getTextDirection(locale);
   }, [locale]);
 
   return (

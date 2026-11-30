@@ -514,8 +514,12 @@ class KMSSigner {
     return publicKey.publicPem;
   }
 
-  async sign(digest, options = {}) {
+  sign(digest, options = {}) {
     assertNoPlaintextKeys(options, 'KMSSigner.sign');
+    return this._signInternal(digest, options);
+  }
+
+  async _signInternal(digest, options = {}) {
     const keyId = options.keyId || this.keyId;
     const message = normalizeDigest(digest);
     const startedAt = performance.now();

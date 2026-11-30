@@ -131,11 +131,7 @@ pub fn query_oracle_price(env: &Env, provider: OracleProvider) -> Result<i128, E
     }
     if feed.timestamp == 0
         || feed.timestamp > env.ledger().timestamp()
-        || env
-            .ledger()
-            .timestamp()
-            .saturating_sub(feed.timestamp)
-            > MAX_ORACLE_DELAY_SECONDS
+        || env.ledger().timestamp().saturating_sub(feed.timestamp) > MAX_ORACLE_DELAY_SECONDS
     {
         return Err(Error::OracleStale);
     }
@@ -223,10 +219,7 @@ mod tests {
         prices.push_back(102_000_000);
         prices.push_back(900_000_000);
 
-        assert_eq!(
-            aggregate_prices(&env, &prices),
-            Ok((101_000_000, 3))
-        );
+        assert_eq!(aggregate_prices(&env, &prices), Ok((101_000_000, 3)));
     }
 
     #[test]
@@ -253,10 +246,7 @@ mod tests {
         prices.push_back(100_000_000);
         prices.push_back(105_000_001);
 
-        assert_eq!(
-            aggregate_prices(&env, &prices),
-            Ok((100_000_000, 3))
-        );
+        assert_eq!(aggregate_prices(&env, &prices), Ok((100_000_000, 3)));
     }
 
     #[test]

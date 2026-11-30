@@ -126,7 +126,7 @@ impl GasMeter {
         }
 
         // Get configured base fee as minimum
-        let configured_base = env
+        let configured_base: i128 = env
             .storage()
             .instance()
             .get(&DataKey::BaseFee)

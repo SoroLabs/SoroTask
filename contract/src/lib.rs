@@ -9,92 +9,86 @@ pub mod packed_args;
 pub mod rate_limiter;
 pub use events::*;
 pub mod admin;
+pub mod carbon_vault;
 pub mod circuit_breaker;
 pub mod dag;
 pub mod dex_router;
 pub mod dynamic_nft;
+pub mod escrow_pool;
+pub mod governance;
 pub mod math;
 pub mod optimistic;
 pub mod private_tasks;
+pub mod quadratic_voting;
 pub mod state_channel;
 pub mod storage;
+pub mod synthetic_arbitrageur;
 pub mod task;
 pub mod upgrade;
-pub mod governance;
-pub mod quadratic_voting;
-pub mod carbon_vault;
-pub mod escrow_pool;
-pub mod synthetic_arbitrageur;
 pub mod r#yield;
 
+pub use escrow_pool::{
+    DepositResult, EscrowPoolError, PoolConfig, WithdrawalResult, SHARE_PRECISION, YIELD_PRECISION,
+};
 pub use gas::{get_gas_rates, update_gas_rates, EscrowManager, FeeBreakdown, GasMeter};
-pub use optimistic::{FraudProof, OptimisticClaim, CHALLENGE_WINDOW_LEDGERS};
-pub use state_channel::{ChannelCloseRequest, ChannelReceipt, ChannelState, ChannelStatus};
-pub use trailing_stop_loss::{
-    TrailingOrderConfig, TrailingOrderExecution, TrailingOrderStatus, TrailingSlippageConfig,
-    create_trailing_order, update_trailing_order, update_trailing_order_from_oracle,
-    cancel_trailing_order, get_trailing_order, get_trailing_order_execution,
-    get_trailing_peak_price, get_trailing_slippage_config, set_trailing_pool_depth,
-    batch_update_trailing_orders, calculate_dynamic_slippage_bps, calculate_dynamic_min_out,
-};
-pub use merkle_state_channel::{
-    MerkleChannelState, ChannelSubState, MerkleProof, MerkleExitClaim,
-    open_merkle_channel, submit_closing_state, initiate_unilateral_exit,
-    challenge_unilateral_exit, submit_merkle_exit_claim, withdraw_merkle_exit,
-    apply_timeout_penalty, get_merkle_channel_state, get_channel_substate,
-    get_merkle_exit_claim, MERKLE_CHALLENGE_WINDOW_SECONDS,
-    MerkleChallengeConfig, MerkleChallengeStatus, MerkleChallengeTurn,
-    MerkleChallenge, MerkleStateStep,
-};
-pub use protocol_insurance::{
-    ProtocolInsuranceClaim, UnderwriterStake, RiskTranche, InsurancePoolStats,
-    InsuranceClaimStatus, ClaimRiskLevel,
-    JUNIOR_TRANCHE_ID, SENIOR_TRANCHE_ID, SENIOR_TRANCHE_MIN_STAKE,
-    stake_as_underwriter, unstake_as_underwriter, submit_insurance_claim,
-    certify_insurance_claim, process_insurance_claim, reject_insurance_claim,
-    accrue_protocol_fees, claim_underwriter_rewards, get_insurance_pool_stats,
-    get_insurance_claim, get_underwriter_stake, get_risk_tranches,
-};
 pub use gas_refund::{
-    GasConsumptionRecord, YieldAccumulator, DustRecord, GasPriceConfig, GasUsageStats,
-    record_gas_consumption, sweep_task_dust, batch_sweep_dust,
-    harvest_yield_accumulator, get_accumulator_balance, get_gas_usage_stats,
-    get_task_dust, get_gas_consumption_record, update_gas_price_config, estimate_refund,
-};
-pub use storage::{ExecutionLog, TaskMeta, TaskPayload, TaskStats};
-pub use task::{
-    permit_digest, PermitRegistration, SignatureScheme, PERMIT_DOMAIN,
-};
-pub use upgrade::{UpgradeProposal, UPGRADE_TIMELOCK_SECONDS};
-pub use governance::{
-    ArbitrationConfig, ArbitrationStatus, Dispute, GovernanceConfig, GovernanceError,
-    GovernanceProposal, Juror, JurorCommit, JurorVote, VoteChoice, VoteRecord, VoteSnapshot,
-    VoteStatus, DEFAULT_APPROVAL_THRESHOLD_BPS, DEFAULT_QUORUM_BPS,
-    DEFAULT_VOTING_PERIOD_LEDGERS, MIN_VOTING_PERIOD_LEDGERS,
+    batch_sweep_dust, estimate_refund, get_accumulator_balance, get_gas_consumption_record,
+    get_gas_usage_stats, get_task_dust, harvest_yield_accumulator, record_gas_consumption,
+    sweep_task_dust, update_gas_price_config, DustRecord, GasConsumptionRecord, GasPriceConfig,
+    GasUsageStats, YieldAccumulator,
 };
 pub use governance::{
     commit_juror_vote, compute_juror_commitment, finalize_dispute, get_arbitration_config,
     get_dispute, get_juror, get_juror_vote, initialize_arbitration, open_dispute,
     reveal_juror_vote, stake_juror, unstake_juror,
 };
-pub use escrow_pool::{
-    DepositResult, EscrowPoolError, PoolConfig, SHARE_PRECISION, WithdrawalResult,
-    YIELD_PRECISION,
+pub use governance::{
+    ArbitrationConfig, ArbitrationStatus, Dispute, GovernanceConfig, GovernanceError,
+    GovernanceProposal as VotingProposal, Juror, JurorCommit, JurorVote, VoteChoice, VoteRecord,
+    VoteSnapshot, VoteStatus, DEFAULT_APPROVAL_THRESHOLD_BPS, DEFAULT_QUORUM_BPS,
+    DEFAULT_VOTING_PERIOD_LEDGERS, MIN_VOTING_PERIOD_LEDGERS,
 };
-pub use synthetic_arbitrageur::{
-    ArbitrageConfig, ArbitrageError, ArbitrageRecord, ArbitrageResult, ArbitrageStatus,
-    DEFAULT_MAX_ARBITRAGE_PCT_BPS, DEFAULT_MAX_DEVIATION_BPS, DEFAULT_MIN_PROFIT_BPS,
-    FLASH_LOAN_FEE_BPS,
+pub use merkle_state_channel::{
+    apply_timeout_penalty, challenge_unilateral_exit, get_channel_substate,
+    get_merkle_channel_state, get_merkle_exit_claim, initiate_unilateral_exit, open_merkle_channel,
+    submit_closing_state, submit_merkle_exit_claim, withdraw_merkle_exit, ChannelSubState,
+    MerkleChallenge, MerkleChallengeConfig, MerkleChallengeStatus, MerkleChallengeTurn,
+    MerkleChannelState, MerkleExitClaim, MerkleProof, MerkleStateStep,
+    MERKLE_CHALLENGE_WINDOW_SECONDS,
+};
+pub use optimistic::{FraudProof, OptimisticClaim, CHALLENGE_WINDOW_LEDGERS};
+pub use protocol_insurance::{
+    accrue_protocol_fees, certify_insurance_claim, claim_underwriter_rewards, get_insurance_claim,
+    get_insurance_pool_stats, get_risk_tranches, get_underwriter_stake, process_insurance_claim,
+    reject_insurance_claim, stake_as_underwriter, submit_insurance_claim, unstake_as_underwriter,
+    ClaimRiskLevel, InsuranceClaimStatus, InsurancePoolStats, ProtocolInsuranceClaim, RiskTranche,
+    UnderwriterStake, JUNIOR_TRANCHE_ID, SENIOR_TRANCHE_ID, SENIOR_TRANCHE_MIN_STAKE,
 };
 pub use r#yield::{
     RebalanceDecision, RebalanceRecord, YieldAggregatorError, YieldAllocation, YieldMarketConfig,
     YieldPosition, YieldVault, DEFAULT_LIQUIDITY_BUFFER_BPS, DEFAULT_MIN_SPREAD_BPS,
     DEFAULT_PROJECTION_DAYS, MAX_MARKETS_PER_VAULT, SECONDS_PER_YEAR,
 };
+pub use state_channel::{ChannelCloseRequest, ChannelReceipt, ChannelState, ChannelStatus};
+pub use storage::{ExecutionLog, TaskMeta, TaskPayload, TaskStats};
+pub use synthetic_arbitrageur::{
+    ArbitrageConfig, ArbitrageError, ArbitrageRecord, ArbitrageResult, ArbitrageStatus,
+    DEFAULT_MAX_ARBITRAGE_PCT_BPS, DEFAULT_MAX_DEVIATION_BPS, DEFAULT_MIN_PROFIT_BPS,
+    FLASH_LOAN_FEE_BPS,
+};
+pub use task::{permit_digest, PermitRegistration, SignatureScheme, PERMIT_DOMAIN};
 pub use task::{
     VestingClaimRecord, VestingSchedule, DEFAULT_VESTING_KEEPER_REWARD_BPS,
     MAX_VESTING_DURATION_SECONDS,
 };
+pub use trailing_stop_loss::{
+    batch_update_trailing_orders, calculate_dynamic_min_out, calculate_dynamic_slippage_bps,
+    cancel_trailing_order, create_trailing_order, get_trailing_order, get_trailing_order_execution,
+    get_trailing_peak_price, get_trailing_slippage_config, set_trailing_pool_depth,
+    update_trailing_order, update_trailing_order_oracle, TrailingOrderConfig,
+    TrailingOrderExecution, TrailingOrderStatus, TrailingSlippageConfig,
+};
+pub use upgrade::{UpgradeProposal, UPGRADE_TIMELOCK_SECONDS};
 
 /// Pending execution commitment posted by a keeper in the commit phase.
 /// Stores the hash of (keeper_address, task_id, secret, block_target)
@@ -350,6 +344,14 @@ pub enum Error {
     PriorityWindowNotExpired = 1014,
     MissedExecutionAlreadySlashed = 1015,
     InvalidSlashingConfig = 1016,
+    // Token vesting errors (SC-PROD-27)
+    VestingScheduleNotFound = 1020,
+    VestingClawbackUnauthorized = 1021,
+    InvalidVestingSchedule = 1022,
+    VestingNotStarted = 1023,
+    VestingNothingToClaim = 1024,
+    InvalidVotingDelegation = 1025,
+    VestingAlreadyRevoked = 1026,
 }
 
 #[contracttype]
@@ -795,12 +797,12 @@ fn compute_vdf_output(
 
     for round in 0..difficulty {
         let mut step = Bytes::from_slice(env, b"SOROTASK_VDF_V1_STEP");
-        step.append(&state);
+        step.append(state.as_bytes());
         step.append(&Bytes::from_slice(env, &round.to_be_bytes()));
         state = env.crypto().sha256(&step).to_bytes();
     }
 
-    state
+    state.into_bytes()
 }
 
 /// Role enumeration for granular access control
@@ -1701,7 +1703,7 @@ pub enum DataKey {
     /// Aggregate governance voting power delegated from vesting schedules
     VestingVotingPower(Address),
 
-/// Current principal in an insurance risk tranche
+    /// Current principal in an insurance risk tranche
     InsuranceTrancheCapital(u32),
     /// Cumulative loss index, scaled by 1,000,000,000, for underwriter balances
     InsuranceTrancheIndex(u32),
@@ -1712,14 +1714,14 @@ pub enum DataKey {
     /// Capital reserved for approved, not-yet-paid insurance claims
     InsurancePendingClaimAmount,
 
-/// Circular slot for the latest hash-only mempool commitment records.
+    /// Circular slot for the latest hash-only mempool commitment records.
     MempoolCommitmentSlot(u32),
     /// Next ring-buffer slot to be written.
     MempoolCommitmentHead,
     /// Number of initialized commitment slots, capped at ring capacity.
     MempoolCommitmentCount,
 
-// ========== SC-FINAL-15: Sybil-Resistant Keeper Slashing Engine ==========
+    // ========== SC-FINAL-15: Sybil-Resistant Keeper Slashing Engine ==========
     /// Keeper slashing engine parameters
     KeeperSlashingConfig,
     /// Active bonded stake account per keeper
@@ -1768,13 +1770,13 @@ pub mod gas;
 
 pub mod carbon;
 pub mod ccip;
+pub mod gas_refund;
 pub mod mempool;
+pub mod merkle_state_channel;
+pub mod protocol_insurance;
 pub mod resolver;
 pub mod security;
 pub mod trailing_stop_loss;
-pub mod merkle_state_channel;
-pub mod protocol_insurance;
-pub mod gas_refund;
 
 #[cfg(test)]
 mod test_commit_reveal;
@@ -3335,7 +3337,6 @@ impl SoroTaskContract {
 
         if config.gas_balance > 0 && config.gas_balance < get_min_bounty(&env) {
             panic_with_error!(&env, Error::BountyBelowMinimum);
-
         }
 
         // Validate payload arguments before storage
@@ -4218,8 +4219,7 @@ impl SoroTaskContract {
 
     /// Returns the 8-decimal median price after outlier rejection and quorum checks.
     pub fn get_medianized_oracle_price(env: Env) -> i128 {
-        oracle::get_aggregated_price(&env)
-            .unwrap_or_else(|error| panic_with_error!(&env, error))
+        oracle::get_aggregated_price(&env).unwrap_or_else(|error| panic_with_error!(&env, error))
     }
 
     pub fn create_trailing_order(
@@ -4268,11 +4268,7 @@ impl SoroTaskContract {
         get_trailing_order_execution(&env, order_id)
     }
 
-    pub fn batch_update_trailing_orders(
-        env: Env,
-        order_ids: Vec<u64>,
-        prices: Vec<i128>,
-    ) -> u32 {
+    pub fn batch_update_trailing_orders(env: Env, order_ids: Vec<u64>, prices: Vec<i128>) -> u32 {
         batch_update_trailing_orders(&env, order_ids, prices)
     }
 
@@ -4292,7 +4288,7 @@ impl SoroTaskContract {
         )
     }
 
-    pub fn update_trailing_order_from_oracle(env: Env, order_id: u64) -> bool {
+    pub fn update_trailing_order_oracle(env: Env, order_id: u64) -> bool {
         let price = Self::get_medianized_oracle_price(env.clone());
         trailing_stop_loss::update_trailing_order(&env, order_id, price)
     }
@@ -5210,13 +5206,14 @@ impl SoroTaskContract {
             }
 
             if keeper_fee > 0 {
-                let routed = get_keeper_total_delegated(env, keeper) == 0 && Self::try_pay_keeper_via_router(
-                    env,
-                    keeper,
-                    keeper_fee,
-                    &token_address,
-                    &token_client,
-                );
+                let routed = get_keeper_total_delegated(env, keeper) == 0
+                    && Self::try_pay_keeper_via_router(
+                        env,
+                        keeper,
+                        keeper_fee,
+                        &token_address,
+                        &token_client,
+                    );
                 if !routed {
                     Self::pay_keeper_reward(env, keeper, keeper_fee, &token_client);
                 }
@@ -6284,13 +6281,14 @@ impl SoroTaskContract {
                 // Transfer keeper fee (always >= 0), auto-routed through the
                 // keeper's preferred DEX router/payout token if configured.
                 if keeper_fee > 0 {
-                    let routed = get_keeper_total_delegated(env, keeper) == 0 && Self::try_pay_keeper_via_router(
-                        env,
-                        keeper,
-                        keeper_fee,
-                        &token_address,
-                        &token_client,
-                    );
+                    let routed = get_keeper_total_delegated(env, keeper) == 0
+                        && Self::try_pay_keeper_via_router(
+                            env,
+                            keeper,
+                            keeper_fee,
+                            &token_address,
+                            &token_client,
+                        );
                     if !routed {
                         Self::pay_keeper_reward(env, keeper, keeper_fee, &token_client);
                     }
@@ -6585,8 +6583,12 @@ impl SoroTaskContract {
         }
 
         Self::execute_internal(&env, &keeper, task_id, false);
-        env.storage().persistent().set(&proof_key, &vdf_proof.output);
-        env.storage().persistent().extend_ttl(&proof_key, MIN_THRESHOLD_LEDGERS, EXTEND_TO_LEDGERS);
+        env.storage()
+            .persistent()
+            .set(&proof_key, &vdf_proof.output);
+        env.storage()
+            .persistent()
+            .extend_ttl(&proof_key, MIN_THRESHOLD_LEDGERS, EXTEND_TO_LEDGERS);
         true
     }
 
@@ -7002,10 +7004,15 @@ impl SoroTaskContract {
             .set(&DataKey::DelegationPool(delegator.clone()), &pool);
 
         update_keeper_total_delegated(&env, &keeper, amount);
-        if let Some(mut registration) = env.storage().persistent()
-            .get::<DataKey, KeeperRegistration>(&DataKey::KeeperRegistration(keeper.clone())) {
+        if let Some(mut registration) = env
+            .storage()
+            .persistent()
+            .get::<DataKey, KeeperRegistration>(&DataKey::KeeperRegistration(keeper.clone()))
+        {
             registration.delegated_amount = get_keeper_total_delegated(&env, &keeper);
-            env.storage().persistent().set(&DataKey::KeeperRegistration(keeper.clone()), &registration);
+            env.storage()
+                .persistent()
+                .set(&DataKey::KeeperRegistration(keeper.clone()), &registration);
         }
 
         events::EventLogger::log_delegation_pool_event(
@@ -7038,10 +7045,14 @@ impl SoroTaskContract {
         if pool.amount < amount {
             panic_with_error!(&env, Error::InsufficientDelegation);
         }
-        let request: (i128, u64) = env.storage().persistent()
+        let request: (i128, u64) = env
+            .storage()
+            .persistent()
             .get(&DataKey::DelegationUnbondRequest(delegator.clone()))
             .unwrap_or_else(|| panic_with_error!(&env, Error::ChallengeWindowActive));
-        if request.0 != amount || env.ledger().timestamp().saturating_sub(request.1) < KEEPER_UNBONDING_PERIOD {
+        if request.0 != amount
+            || env.ledger().timestamp().saturating_sub(request.1) < KEEPER_UNBONDING_PERIOD
+        {
             panic_with_error!(&env, Error::ChallengeWindowActive);
         }
 
@@ -7058,12 +7069,19 @@ impl SoroTaskContract {
             .set(&DataKey::DelegationPool(delegator.clone()), &pool);
 
         update_keeper_total_delegated(&env, &keeper, -amount);
-        if let Some(mut registration) = env.storage().persistent()
-            .get::<DataKey, KeeperRegistration>(&DataKey::KeeperRegistration(keeper.clone())) {
+        if let Some(mut registration) = env
+            .storage()
+            .persistent()
+            .get::<DataKey, KeeperRegistration>(&DataKey::KeeperRegistration(keeper.clone()))
+        {
             registration.delegated_amount = get_keeper_total_delegated(&env, &keeper);
-            env.storage().persistent().set(&DataKey::KeeperRegistration(keeper.clone()), &registration);
+            env.storage()
+                .persistent()
+                .set(&DataKey::KeeperRegistration(keeper.clone()), &registration);
         }
-        env.storage().persistent().remove(&DataKey::DelegationUnbondRequest(delegator.clone()));
+        env.storage()
+            .persistent()
+            .remove(&DataKey::DelegationUnbondRequest(delegator.clone()));
         sub_total_keeper_stakes(&env, amount);
 
         let token_address: Address = env
@@ -7090,11 +7108,17 @@ impl SoroTaskContract {
     /// Starts the seven day cooldown before delegated tokens can be withdrawn.
     pub fn request_undelegate_stake(env: Env, delegator: Address, amount: i128) {
         delegator.require_auth();
-        if amount <= 0 { panic_with_error!(&env, Error::InsufficientBalance); }
-        let pool: DelegationPool = env.storage().persistent()
+        if amount <= 0 {
+            panic_with_error!(&env, Error::InsufficientBalance);
+        }
+        let pool: DelegationPool = env
+            .storage()
+            .persistent()
             .get(&DataKey::DelegationPool(delegator.clone()))
             .unwrap_or_else(|| panic_with_error!(&env, Error::InsufficientDelegation));
-        if pool.amount < amount { panic_with_error!(&env, Error::InsufficientDelegation); }
+        if pool.amount < amount {
+            panic_with_error!(&env, Error::InsufficientDelegation);
+        }
         env.storage().persistent().set(
             &DataKey::DelegationUnbondRequest(delegator),
             &(amount, env.ledger().timestamp()),
@@ -7142,7 +7166,11 @@ impl SoroTaskContract {
             &env.ledger().timestamp(),
         );
         env.events().publish(
-            (Symbol::new(&env, "KeeperHeartbeat"), Symbol::new(&env, "v1"), keeper),
+            (
+                Symbol::new(&env, "KeeperHeartbeat"),
+                Symbol::new(&env, "v1"),
+                keeper,
+            ),
             env.ledger().timestamp(),
         );
     }
@@ -7151,61 +7179,114 @@ impl SoroTaskContract {
     /// Half of the penalty goes to the challenger and half to the configured fee recipient.
     pub fn challenge_inactive_keeper(env: Env, challenger: Address, keeper: Address, task_id: u64) {
         enter_security_guard(&env);
-        let mut bond: KeeperBond = env.storage().persistent()
+        let mut bond: KeeperBond = env
+            .storage()
+            .persistent()
             .get(&DataKey::KeeperBond(keeper.clone()))
             .unwrap_or_else(|| panic_with_error!(&env, Error::KeeperNotBonded));
-        let last_active: u64 = env.storage().persistent()
-            .get(&DataKey::KeeperLastActive(keeper.clone())).unwrap_or(bond.bonded_at);
-        if bond.is_slashed || env.ledger().timestamp().saturating_sub(last_active) < KEEPER_INACTIVITY_WINDOW {
+        let last_active: u64 = env
+            .storage()
+            .persistent()
+            .get(&DataKey::KeeperLastActive(keeper.clone()))
+            .unwrap_or(bond.bonded_at);
+        if bond.is_slashed
+            || env.ledger().timestamp().saturating_sub(last_active) < KEEPER_INACTIVITY_WINDOW
+        {
             panic_with_error!(&env, Error::ChallengeWindowActive);
         }
         let penalty = (bond.bonded_amount / 10).max(1).min(bond.bonded_amount);
-        let treasury: Address = env.storage().instance().get(&DataKey::FeeRecipient)
+        let treasury: Address = env
+            .storage()
+            .instance()
+            .get(&DataKey::FeeRecipient)
             .unwrap_or_else(|| panic_with_error!(&env, Error::NotInitialized));
-        let token_address: Address = env.storage().instance().get(&DataKey::Token)
+        let token_address: Address = env
+            .storage()
+            .instance()
+            .get(&DataKey::Token)
             .expect("Token not initialized");
         let token = soroban_sdk::token::Client::new(&env, &token_address);
         let challenger_share = penalty / 2;
         if challenger_share > 0 {
-            token.transfer(&env.current_contract_address(), &challenger, &challenger_share);
+            token.transfer(
+                &env.current_contract_address(),
+                &challenger,
+                &challenger_share,
+            );
         }
-        token.transfer(&env.current_contract_address(), &treasury, &(penalty - challenger_share));
+        token.transfer(
+            &env.current_contract_address(),
+            &treasury,
+            &(penalty - challenger_share),
+        );
         bond.bonded_amount -= penalty;
         bond.is_slashed = true;
         sub_total_keeper_stakes(&env, penalty);
-        env.storage().persistent().set(&DataKey::KeeperBond(keeper.clone()), &bond);
-        if let Some(mut registration) = env.storage().persistent()
-            .get::<DataKey, KeeperRegistration>(&DataKey::KeeperRegistration(keeper.clone())) {
+        env.storage()
+            .persistent()
+            .set(&DataKey::KeeperBond(keeper.clone()), &bond);
+        if let Some(mut registration) = env
+            .storage()
+            .persistent()
+            .get::<DataKey, KeeperRegistration>(&DataKey::KeeperRegistration(keeper.clone()))
+        {
             registration.bonded_amount = bond.bonded_amount;
             registration.active = false;
-            env.storage().persistent().set(&DataKey::KeeperRegistration(keeper.clone()), &registration);
+            env.storage()
+                .persistent()
+                .set(&DataKey::KeeperRegistration(keeper.clone()), &registration);
         }
-        let strikes: u32 = env.storage().persistent().get(&DataKey::KeeperInactivityStrikes(keeper.clone())).unwrap_or(0);
-        env.storage().persistent().set(&DataKey::KeeperInactivityStrikes(keeper.clone()), &strikes.saturating_add(1));
+        let strikes: u32 = env
+            .storage()
+            .persistent()
+            .get(&DataKey::KeeperInactivityStrikes(keeper.clone()))
+            .unwrap_or(0);
+        env.storage().persistent().set(
+            &DataKey::KeeperInactivityStrikes(keeper.clone()),
+            &strikes.saturating_add(1),
+        );
 
         // Expire the task's priority window immediately so another keeper can execute.
-        if let Some(mut assignment) = env.storage().persistent()
-            .get::<DataKey, VrfKeeperAssignment>(&DataKey::VrfKeeperAssignment(task_id)) {
+        if let Some(mut assignment) = env
+            .storage()
+            .persistent()
+            .get::<DataKey, VrfKeeperAssignment>(&DataKey::VrfKeeperAssignment(task_id))
+        {
             if assignment.winner.as_ref() == Some(&keeper) {
                 assignment.winner = None;
                 assignment.fulfilled_at = 0;
-                env.storage().persistent().set(&DataKey::VrfKeeperAssignment(task_id), &assignment);
-                env.storage().persistent().set(&DataKey::VrfAssignmentExclusiveUntil(task_id), &env.ledger().sequence());
+                env.storage()
+                    .persistent()
+                    .set(&DataKey::VrfKeeperAssignment(task_id), &assignment);
+                env.storage().persistent().set(
+                    &DataKey::VrfAssignmentExclusiveUntil(task_id),
+                    &env.ledger().sequence(),
+                );
             }
         }
         env.events().publish(
-            (Symbol::new(&env, "KeeperInactivitySlashed"), Symbol::new(&env, "v1"), keeper),
+            (
+                Symbol::new(&env, "KeeperInactivitySlashed"),
+                Symbol::new(&env, "v1"),
+                keeper,
+            ),
             (penalty, strikes.saturating_add(1), task_id),
         );
         exit_security_guard(&env);
     }
 
     pub fn get_keeper_last_active(env: Env, keeper: Address) -> u64 {
-        env.storage().persistent().get(&DataKey::KeeperLastActive(keeper)).unwrap_or(0)
+        env.storage()
+            .persistent()
+            .get(&DataKey::KeeperLastActive(keeper))
+            .unwrap_or(0)
     }
 
     pub fn get_keeper_inactivity_strikes(env: Env, keeper: Address) -> u32 {
-        env.storage().persistent().get(&DataKey::KeeperInactivityStrikes(keeper)).unwrap_or(0)
+        env.storage()
+            .persistent()
+            .get(&DataKey::KeeperInactivityStrikes(keeper))
+            .unwrap_or(0)
     }
 
     /// Bonds a keeper's stake. The keeper must bond at least `MIN_KEEPER_STAKE`
@@ -7262,7 +7343,9 @@ impl SoroTaskContract {
                 active: true,
             },
         );
-        env.storage().persistent().remove(&DataKey::KeeperUnbondRequestedAt(keeper.clone()));
+        env.storage()
+            .persistent()
+            .remove(&DataKey::KeeperUnbondRequestedAt(keeper.clone()));
         env.storage().persistent().set(
             &DataKey::KeeperLastActive(keeper.clone()),
             &env.ledger().timestamp(),
@@ -7283,7 +7366,11 @@ impl SoroTaskContract {
     /// Unbonds a keeper's stake, returning tokens if not slashed.
     pub fn request_keeper_unbond(env: Env, keeper: Address) {
         keeper.require_auth();
-        if !env.storage().persistent().has(&DataKey::KeeperBond(keeper.clone())) {
+        if !env
+            .storage()
+            .persistent()
+            .has(&DataKey::KeeperBond(keeper.clone()))
+        {
             panic_with_error!(&env, Error::KeeperNotBonded);
         }
         env.storage().persistent().set(
@@ -7314,7 +7401,9 @@ impl SoroTaskContract {
         if bond.is_slashed {
             panic_with_error!(&env, Error::KeeperSlashed);
         }
-        let requested_at: u64 = env.storage().persistent()
+        let requested_at: u64 = env
+            .storage()
+            .persistent()
             .get(&DataKey::KeeperUnbondRequestedAt(keeper.clone()))
             .unwrap_or_else(|| panic_with_error!(&env, Error::ChallengeWindowActive));
         if env.ledger().timestamp().saturating_sub(requested_at) < KEEPER_UNBONDING_PERIOD {
@@ -7337,8 +7426,12 @@ impl SoroTaskContract {
         env.storage()
             .persistent()
             .remove(&DataKey::KeeperBond(keeper.clone()));
-        env.storage().persistent().remove(&DataKey::KeeperRegistration(keeper.clone()));
-        env.storage().persistent().remove(&DataKey::KeeperUnbondRequestedAt(keeper.clone()));
+        env.storage()
+            .persistent()
+            .remove(&DataKey::KeeperRegistration(keeper.clone()));
+        env.storage()
+            .persistent()
+            .remove(&DataKey::KeeperUnbondRequestedAt(keeper.clone()));
 
         env.events().publish(
             (
@@ -7371,27 +7464,42 @@ impl SoroTaskContract {
     }
 
     pub fn get_keeper_registration(env: Env, keeper: Address) -> Option<KeeperRegistration> {
-        env.storage().persistent().get(&DataKey::KeeperRegistration(keeper))
+        env.storage()
+            .persistent()
+            .get(&DataKey::KeeperRegistration(keeper))
     }
 
     /// Delegation and bond weighted by tenure, capped at one year, for keeper selection.
     pub fn get_keeper_priority_score(env: Env, keeper: Address) -> i128 {
-        let Some(registration) = env.storage().persistent()
-            .get::<DataKey, KeeperRegistration>(&DataKey::KeeperRegistration(keeper)) else { return 0; };
-        if !registration.active { return 0; }
+        let Some(registration) = env
+            .storage()
+            .persistent()
+            .get::<DataKey, KeeperRegistration>(&DataKey::KeeperRegistration(keeper))
+        else {
+            return 0;
+        };
+        if !registration.active {
+            return 0;
+        }
         let now = env.ledger().timestamp();
-        let bond_age = now.saturating_sub(registration.registered_at).min(KEEPER_PRIORITY_MAX_AGE);
-        let mut score = registration.bonded_amount.saturating_mul(
-            10_000 + bond_age as i128 * 10_000 / KEEPER_PRIORITY_MAX_AGE as i128,
-        ) / 10_000;
+        let bond_age = now
+            .saturating_sub(registration.registered_at)
+            .min(KEEPER_PRIORITY_MAX_AGE);
+        let mut score = registration
+            .bonded_amount
+            .saturating_mul(10_000 + bond_age as i128 * 10_000 / KEEPER_PRIORITY_MAX_AGE as i128)
+            / 10_000;
         let delegators = get_keeper_delegators(&env, &registration.keeper);
         let mut index = 0;
         while index < delegators.len() {
             let delegator = delegators.get(index).unwrap();
             if let Some(pool) = get_delegation_pool(&env, &delegator) {
                 if pool.is_active && pool.keeper == registration.keeper && pool.amount > 0 {
-                    let age = now.saturating_sub(pool.created_at).min(KEEPER_PRIORITY_MAX_AGE);
-                    let multiplier = 10_000 + age as i128 * 10_000 / KEEPER_PRIORITY_MAX_AGE as i128;
+                    let age = now
+                        .saturating_sub(pool.created_at)
+                        .min(KEEPER_PRIORITY_MAX_AGE);
+                    let multiplier =
+                        10_000 + age as i128 * 10_000 / KEEPER_PRIORITY_MAX_AGE as i128;
                     score = score.saturating_add(pool.amount.saturating_mul(multiplier) / 10_000);
                 }
             }
@@ -7600,12 +7708,8 @@ impl SoroTaskContract {
     }
 
     /// Deterministically calculates the automated missed execution penalty for a keeper.
-    pub fn calculate_missed_execution_penalty(
-        env: Env,
-        keeper: Address,
-        missed_windows: u32,
-    ) -> i128 {
-        governance::calculate_missed_execution_penalty(&env, &keeper, missed_windows)
+    pub fn calculate_missed_penalty(env: Env, keeper: Address, missed_windows: u32) -> i128 {
+        governance::calculate_missed_penalty(&env, &keeper, missed_windows)
     }
 
     /// Deterministically slashes a keeper for skipping a priority execution window.
@@ -10652,7 +10756,7 @@ impl SoroTaskContract {
             &claimant,
             task_id,
             escrow_amount,
-            &evidence_hash,
+            evidence_hash,
             &respondent,
         )
     }
@@ -11155,13 +11259,25 @@ impl SoroTaskContract {
     pub fn get_merkle_challenge(env: Env, channel_id: u64) -> Option<MerkleChallenge> {
         merkle_state_channel::get_merkle_challenge(&env, channel_id)
     }
-    pub fn commit_merkle_state(env: Env, channel_id: u64, submitter: Address, root: BytesN<32>, steps: u64, bond: i128) {
+    pub fn commit_merkle_state(
+        env: Env,
+        channel_id: u64,
+        submitter: Address,
+        root: BytesN<32>,
+        steps: u64,
+        bond: i128,
+    ) {
         merkle_state_channel::commit_merkle_state(&env, channel_id, &submitter, root, steps, bond);
     }
     pub fn challenge_merkle_commit(env: Env, channel_id: u64, challenger: Address, bond: i128) {
         merkle_state_channel::challenge_merkle_commit(&env, channel_id, &challenger, bond);
     }
-    pub fn submit_merkle_midpoint(env: Env, channel_id: u64, submitter: Address, midpoint: BytesN<32>) {
+    pub fn submit_merkle_midpoint(
+        env: Env,
+        channel_id: u64,
+        submitter: Address,
+        midpoint: BytesN<32>,
+    ) {
         merkle_state_channel::submit_merkle_midpoint(&env, channel_id, &submitter, midpoint);
     }
     pub fn respond_merkle_bisection(env: Env, channel_id: u64, challenger: Address, left: bool) {
@@ -11173,8 +11289,17 @@ impl SoroTaskContract {
     pub fn resolve_merkle_timeout(env: Env, channel_id: u64) {
         merkle_state_channel::resolve_merkle_timeout(&env, channel_id);
     }
-    pub fn execute_merkle_single_step(env: Env, channel_id: u64, step: MerkleStateStep, proof: MerkleProof, pre_root: BytesN<32>, post_claim: BytesN<32>) {
-        merkle_state_channel::execute_merkle_single_step(&env, channel_id, step, proof, pre_root, post_claim);
+    pub fn execute_merkle_single_step(
+        env: Env,
+        channel_id: u64,
+        step: MerkleStateStep,
+        proof: MerkleProof,
+        pre_root: BytesN<32>,
+        post_claim: BytesN<32>,
+    ) {
+        merkle_state_channel::execute_merkle_single_step(
+            &env, channel_id, step, proof, pre_root, post_claim,
+        );
     }
 
     // ============================================================================
@@ -11400,7 +11525,8 @@ impl SoroTaskContract {
             if dyn_bounty.enabled && dyn_bounty.interval > 0 {
                 let progress_bps = ((time_elapsed as u128 * dyn_bounty.growth_rate_bps as u128)
                     / dyn_bounty.interval as u128)
-                    .min(dyn_bounty.max_multiplier_bps as u128) as u32;
+                    .min(dyn_bounty.max_multiplier_bps as u128)
+                    as u32;
                 let multiplier_bps = 10_000u32
                     .saturating_add(progress_bps)
                     .min(dyn_bounty.max_multiplier_bps);
@@ -11601,7 +11727,8 @@ impl SoroTaskContract {
         let mut i = 0;
         while i < keepers.len() {
             let candidate = keepers.get(i).unwrap();
-            total_weight = total_weight.saturating_add(Self::get_keeper_priority_score(env.clone(), candidate));
+            total_weight = total_weight
+                .saturating_add(Self::get_keeper_priority_score(env.clone(), candidate));
             i += 1;
         }
         if total_weight <= 0 {
@@ -11611,9 +11738,11 @@ impl SoroTaskContract {
         i = 0;
         while i < keepers.len() {
             let candidate = keepers.get(i).unwrap();
-            let weight = Self::get_keeper_priority_score(env.clone(), candidate);
+            let weight = Self::get_keeper_priority_score(env.clone(), candidate.clone());
             if weight > 0 {
-                if pick < weight { return candidate; }
+                if pick < weight {
+                    return candidate;
+                }
                 pick -= weight;
             }
             i += 1;
@@ -11824,8 +11953,7 @@ impl SoroTaskContract {
     /// Deposits underwriter capital into the Junior or Senior tranche.
     pub fn stake_as_underwriter(env: Env, underwriter: Address, amount: i128) -> u32 {
         enter_security_guard(&env);
-        let tranche =
-            protocol_insurance::stake_as_underwriter(&env, &underwriter, amount);
+        let tranche = protocol_insurance::stake_as_underwriter(&env, &underwriter, amount);
         exit_security_guard(&env);
         tranche
     }
@@ -12534,8 +12662,7 @@ impl SoroTaskContract {
     ) -> Result<crate::zk::RollupSettlementReceipt, Error> {
         enter_security_guard(&env);
         keeper.require_auth();
-        let result =
-            crate::zk::settle_rollup_batch(&env, &keeper, &header, &transitions, &proof);
+        let result = crate::zk::settle_rollup_batch(&env, &keeper, &header, &transitions, &proof);
         exit_security_guard(&env);
         result
     }
@@ -12829,32 +12956,10 @@ impl SoroTaskContract {
 
     /// Assigns a role to an address with an optional expiration timestamp (`0` = no expiration).
     /// Only the configured admin or an address with a non-expired `AdminAccess` permission can call.
-    pub fn assign_role(
-        env: Env,
-        caller: Address,
-        address: Address,
-        role: Role,
-        expires_at: u64,
-    ) {
+    pub fn assign_role(env: Env, caller: Address, address: Address, role: Role, expires_at: u64) {
         enter_security_guard(&env);
 
         access::require_admin_access(&env, &caller);
-
-#[cfg(test)]
-mod test_zk_rollup;
-
-#[cfg(test)]
-pub(crate) mod tests {
-    use super::*;
-    use soroban_sdk::{
-        contract, contractimpl,
-        testutils::{Address as _, Events, Ledger as _},
-        vec, BytesN, Env, IntoVal,
-    };
-    use vrf_rfc9381::{
-        ec::edwards25519::tai::EdVrfEdwards25519TaiSecretKey, Ciphersuite, Proof as VrfProof,
-        Prover as VrfProver,
-    };
 
         let assignment = RoleAssignment {
             address: address.clone(),
@@ -13143,6 +13248,9 @@ mod test_gas;
 
 #[cfg(test)]
 mod test_zk;
+
+#[cfg(test)]
+mod test_zk_rollup;
 
 #[cfg(test)]
 pub(crate) mod tests {
@@ -13625,12 +13733,7 @@ pub(crate) mod tests {
         env.ledger().with_mut(|l| l.timestamp = 500);
         client.init_proxy(&admin, &token, &1);
 
-        client.grant_permission(
-            &admin,
-            &delegator,
-            &vec![&env, Permission::TaskExecute],
-            &0,
-        );
+        client.grant_permission(&admin, &delegator, &vec![&env, Permission::TaskExecute], &0);
 
         // Delegate TaskExecute until t = 1_000
         client.delegate_permission(
@@ -15850,10 +15953,18 @@ pub(crate) mod tests {
         let client = SoroTaskContractClient::new(&env, &id);
 
         let admin = Address::generate(&env);
-        client.init_proxy(&admin, &Address::generate(&env), &1);
+        let token_admin = Address::generate(&env);
+        let token_id = env.register_stellar_asset_contract_v2(token_admin.clone());
+        let token_address = token_id.address();
+        let token_admin_client = soroban_sdk::token::StellarAssetClient::new(&env, &token_address);
 
         let target = env.register_contract(None, MockTarget);
-        let task_id = client.register(&base_config(&env, target.clone()));
+        let cfg = base_config(&env, target.clone());
+        token_admin_client.mint(&cfg.creator, &cfg.gas_balance);
+
+        client.init_proxy(&admin, &token_address, &1);
+
+        let task_id = client.register(&cfg);
 
         let oracle_chainlink = env.register_contract(None, MockTarget);
         let oracle_band = env.register_contract(None, MockTarget);
@@ -17250,6 +17361,8 @@ pub(crate) mod tests {
         assert!(client.check_balance_invariant());
 
         // Undelegate partial stake
+        client.request_undelegate_stake(&delegator, &1_000);
+        set_timestamp(&env, env.ledger().timestamp() + 7 * 24 * 60 * 60);
         client.undelegate_stake(&delegator, &1_000);
         assert_eq!(client.get_total_keeper_stakes(), 4_000);
         assert_eq!(token_client.balance(&id), 4_000);
@@ -17317,8 +17430,8 @@ mod test_state_channel;
 mod test_booster;
 
 #[cfg(test)]
+mod test_arbitration;
+#[cfg(test)]
 mod test_permit_registration;
 #[cfg(test)]
 mod test_trailing_engine;
-#[cfg(test)]
-mod test_arbitration;

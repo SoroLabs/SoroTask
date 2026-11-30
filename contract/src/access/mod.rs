@@ -312,7 +312,10 @@ pub fn verify_delegation_signature(
 
     let mut payload = soroban_sdk::Bytes::from_slice(env, b"SOROTASK_RBAC_DELEGATE");
     payload.append(&delegatee.clone().to_xdr(env));
-    payload.append(&soroban_sdk::Bytes::from_slice(env, &expires_at.to_be_bytes()));
+    payload.append(&soroban_sdk::Bytes::from_slice(
+        env,
+        &expires_at.to_be_bytes(),
+    ));
 
     env.crypto()
         .ed25519_verify(delegator_pubkey, &payload, signature);

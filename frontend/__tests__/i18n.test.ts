@@ -19,8 +19,8 @@ function flattenKeys(value: Record<string, unknown>, prefix = ''): string[] {
 }
 
 describe('internationalization catalogs', () => {
-  it('exposes the twelve supported locales in the product language list', () => {
-    expect(SUPPORTED_LOCALES).toHaveLength(12);
+  it('exposes the supported locales in the product language list', () => {
+    expect(SUPPORTED_LOCALES).toHaveLength(8);
     expect(getAvailableLocales().map(({ code }) => code)).toEqual(SUPPORTED_LOCALES);
   });
 

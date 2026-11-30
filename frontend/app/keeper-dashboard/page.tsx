@@ -159,7 +159,7 @@ export default function KeeperDashboardPage() {
       {/* Header & Controls */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b pb-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Keeper Network Topology</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Keeper Performance Analytics & Network Topology</h1>
           <p className="text-sm text-muted-foreground">
             Live view of the decentralized keeper mesh — geographic distribution, health, latency, and real-time task flow.
           </p>
@@ -194,7 +194,40 @@ export default function KeeperDashboardPage() {
             Export JSON
           </button>
         </div>
-      </div>      {/* Topology Stats */}
+      </div>      {/* Summary Stat Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="p-5 border rounded-xl bg-card shadow-sm">
+          <p className="text-xs font-semibold text-muted-foreground">Net Profit</p>
+          <p className="text-2xl font-bold text-emerald-600 font-mono mt-1">
+            +{MOCK_SUMMARY.netProfitXlm} XLM
+          </p>
+          <p className="text-xs text-muted-foreground mt-1">
+            Margin: <span className="font-semibold text-emerald-600">{MOCK_SUMMARY.profitMarginPercent}%</span>
+          </p>
+        </div>
+
+        <div className="p-5 border rounded-xl bg-card shadow-sm">
+          <p className="text-xs font-semibold text-muted-foreground">Total Revenue</p>
+          <p className="text-2xl font-bold font-mono mt-1">{MOCK_SUMMARY.totalEarnedXlm} XLM</p>
+          <p className="text-xs text-muted-foreground mt-1">Gas Spent: {MOCK_SUMMARY.totalGasSpentXlm} XLM</p>
+        </div>
+
+        <div className="p-5 border rounded-xl bg-card shadow-sm">
+          <p className="text-xs font-semibold text-muted-foreground">Total Executions</p>
+          <p className="text-2xl font-bold font-mono mt-1">{MOCK_SUMMARY.totalExecutions}</p>
+          <p className="text-xs text-muted-foreground mt-1">Automated Soroban tasks</p>
+        </div>
+
+        <div className="p-5 border rounded-xl bg-card shadow-sm">
+          <p className="text-xs font-semibold text-muted-foreground">Success Rate</p>
+          <p className="text-2xl font-bold font-mono text-primary mt-1">
+            {MOCK_SUMMARY.successRatePercent}%
+          </p>
+          <p className="text-xs text-muted-foreground mt-1">Execution reliability</p>
+        </div>
+      </div>
+
+      {/* Topology Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-5 border rounded-xl bg-card shadow-sm">
           <p className="text-xs font-semibold text-muted-foreground">Active Nodes</p>

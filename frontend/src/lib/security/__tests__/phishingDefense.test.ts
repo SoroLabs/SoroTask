@@ -35,7 +35,7 @@ describe("Phishing Defense & Pre-flight Security", () => {
   });
 
   it("warns about unverified contracts with prominent caution notices", () => {
-    const unverified = "CBABCDEFGHIJKLMNOPQRSTUVWXYZ234567890ABCDEFGHIJKLMNOPQRST";
+    const unverified = "CBABCDEFGHIJKLMNOPQRSTUVWXYZ234567890ABCDEFGHIJKLMNOPQRS";
     const audit = auditContractTarget(unverified, "app.sorotask.org");
     expect(audit.isBlacklisted).toBe(false);
     expect(audit.isVerified).toBe(false);

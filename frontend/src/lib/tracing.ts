@@ -29,7 +29,7 @@ export interface Span {
 
 export interface TraceEvent {
   name: string;
-  time 기정: number;
+  time: number;
   attributes?: Record<string, unknown>;
 }
 
@@ -141,7 +141,7 @@ export function endSpan(
   }
   span.events.push({
     name: `span.${status}`,
-    time 기정: Date.now(),
+    time: Date.now(),
     attributes: attrs ?? {},
   });
   return span;

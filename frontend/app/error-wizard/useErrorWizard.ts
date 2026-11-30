@@ -3,6 +3,7 @@
 import { useReducer, useCallback } from 'react';
 import {
   decodeContractDiagnostic,
+  decodeSorobanContractError,
   mapContractError,
 } from '@/src/lib/errors/contractErrors';
 import type { FailureLog, WizardStep, WizardState, ResolutionAction } from './types';
@@ -15,24 +16,27 @@ export function generateSteps(logs: FailureLog[]): WizardStep[] {
 
   for (const log of logs) {
     // 1. Try decoding raw Soroban contract error stream / discriminant
-    const diagnostic = decodeSorobanContractError(log.errorMessage) || decodeSorobanContractError(log.errorCode);
-    
+    const sorobanDiag =
+      decodeSorobanContractError(log.errorMessage) ||
+      decodeSorobanContractError(log.errorCode);
+
     // 2. Fall back to mapped contract error category
     const mapped = mapContractError({
       message: log.errorMessage,
       code: log.errorCode,
       diagnosticPayload: log.diagnosticPayload,
     });
-    const diagnostic = log.diagnosticPayload === undefined
-      ? undefined
-      : decodeContractDiagnostic(log.diagnosticPayload);
+    const contractDiagnostic =
+      log.diagnosticPayload === undefined
+        ? undefined
+        : decodeContractDiagnostic(log.diagnosticPayload);
 
-    const stepKey = diagnostic ? `contract-${diagnostic.code}` : mapped.category;
+    const stepKey = sorobanDiag ? `contract-${sorobanDiag.code}` : mapped.category;
     if (seen.has(stepKey)) continue;
     seen.add(stepKey);
 
-    const actions = diagnostic
-      ? buildDiagnosticActions(diagnostic)
+    const actions = sorobanDiag
+      ? buildDiagnosticActions(sorobanDiag)
       : buildActions(mapped.category, log);
 
     if (actions.length === 0) continue;
@@ -40,9 +44,11 @@ export function generateSteps(logs: FailureLog[]): WizardStep[] {
     steps.push({
       id: `step-${++stepCounter}`,
       category: mapped.category,
-      title: mapped.title,
-      explanation: mapped.userMessage,
-      diagnostic,
+      title: sorobanDiag ? sorobanDiag.title : mapped.title,
+      explanation: sorobanDiag
+        ? `${sorobanDiag.explanation} ${sorobanDiag.fixSuggestion}`
+        : mapped.userMessage,
+      diagnostic: contractDiagnostic ?? undefined,
       actions,
       status: 'pending',
     });
@@ -51,7 +57,7 @@ export function generateSteps(logs: FailureLog[]): WizardStep[] {
   return steps;
 }
 
-function buildDiagnosticActions(diagnostic: ReturnType<typeof decodeSorobanContractError> & object): ResolutionAction[] {
+function buildDiagnosticActions(diagnostic: NonNullable<ReturnType<typeof decodeSorobanContractError>>): ResolutionAction[] {
   switch (diagnostic.action) {
     case 'increase_gas':
       return [

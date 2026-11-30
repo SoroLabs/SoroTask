@@ -7,6 +7,16 @@ if (typeof global.TextEncoder === 'undefined') {
   global.TextDecoder = TextDecoder
 }
 
+if (typeof global.Request === 'undefined' && typeof globalThis.Request !== 'undefined') {
+  global.Request = globalThis.Request
+}
+if (typeof global.Response === 'undefined' && typeof globalThis.Response !== 'undefined') {
+  global.Response = globalThis.Response
+}
+if (typeof global.Headers === 'undefined' && typeof globalThis.Headers !== 'undefined') {
+  global.Headers = globalThis.Headers
+}
+
 // jsdom doesn't expose structuredClone, which fake-indexeddb relies on.
 if (typeof global.structuredClone !== 'function') {
   global.structuredClone = (value) => JSON.parse(JSON.stringify(value))
@@ -68,6 +78,20 @@ jest.mock('@sentry/react', () => ({
 
 // Mock scrollIntoView for jsdom (used by ZKProofLogStream)
 if (typeof Element !== 'undefined') Element.prototype.scrollIntoView = jest.fn()
+
+// Mock matchMedia for jsdom
+if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
+  window.matchMedia = jest.fn().mockImplementation((query) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addListener: jest.fn(),
+    removeListener: jest.fn(),
+    addEventListener: jest.fn(),
+    removeEventListener: jest.fn(),
+    dispatchEvent: jest.fn(),
+  }))
+}
 
 // Suppress known Tiptap duplicate-extension warning in tests
 const originalWarn = console.warn.bind(console)

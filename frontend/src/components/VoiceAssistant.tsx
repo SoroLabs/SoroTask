@@ -794,23 +794,21 @@ export const VoiceAssistant: React.FC<VoiceAssistantProps> = React.memo(
                   </dd>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div className="rounded-lg bg-neutral-950 p-2.5 border border-neutral-800">
-                    <dt className="text-[10px] uppercase text-neutral-500">
-                      Method
-                    </dt>
-                    <dd className="font-mono font-semibold text-neutral-200 mt-0.5">
-                      {parsedIntent.extractedParams.functionName}
-                    </dd>
-                  </div>
-                  <div className="rounded-lg bg-neutral-950 p-2.5 border border-neutral-800">
-                    <dt className="text-[10px] uppercase text-neutral-500">
-                      Cron Interval
-                    </dt>
-                    <dd className="font-mono text-neutral-200 mt-0.5">
-                      {parsedIntent.extractedParams.cronInterval}
-                    </dd>
-                  </div>
+                <div className="rounded-lg bg-neutral-950 p-2.5 border border-neutral-800">
+                  <dt className="text-[10px] uppercase text-neutral-500">
+                    Method
+                  </dt>
+                  <dd className="font-mono font-semibold text-neutral-200 mt-0.5">
+                    {parsedIntent.extractedParams.functionName}
+                  </dd>
+                </div>
+                <div className="rounded-lg bg-neutral-950 p-2.5 border border-neutral-800">
+                  <dt className="text-[10px] uppercase text-neutral-500">
+                    Cron Interval
+                  </dt>
+                  <dd className="font-mono text-neutral-200 mt-0.5">
+                    {parsedIntent.extractedParams.cronInterval}
+                  </dd>
                 </div>
 
                 <div className="rounded-lg bg-neutral-950 p-2.5 border border-neutral-800">

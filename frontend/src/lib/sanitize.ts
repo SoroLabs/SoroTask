@@ -96,10 +96,10 @@ export function addSafeLinkAttributes(html: string): string {
     (match, attrs: string) => {
       if (!/\bhref\s*=/i.test(attrs)) return match;
       const safeAttrs = attrs.replace(
-        /\s(?:target|rel)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,
+        /\s*(?:target|rel)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,
         "",
-      );
-      return `<a${safeAttrs} target="_blank" rel="noopener noreferrer">`;
+      ).trim();
+      return `<a ${safeAttrs ? safeAttrs + " " : ""}target="_blank" rel="noopener noreferrer">`;
     },
   );
 }

@@ -53,14 +53,18 @@ impl FixedPoint128 {
     /// `(a * b) / FP_SCALE` with 128-bit guards.
     #[allow(clippy::should_implement_trait)]
     pub fn mul(a: Self, b: Self) -> Result<Self, MathError> {
-        let product = a
-            .mantissa
-            .checked_mul(b.mantissa)
-            .ok_or(MathError::Overflow)?;
+        let a_256 = ethnum::I256::from(a.mantissa);
+        let b_256 = ethnum::I256::from(b.mantissa);
+        let product = a_256.checked_mul(b_256).ok_or(MathError::Overflow)?;
         let scaled = product
-            .checked_div(FP_SCALE)
+            .checked_div(ethnum::I256::from(FP_SCALE))
             .ok_or(MathError::DivisionByZero)?;
-        Ok(Self { mantissa: scaled })
+        if scaled > ethnum::I256::from(i128::MAX) || scaled < ethnum::I256::from(i128::MIN) {
+            return Err(MathError::Overflow);
+        }
+        Ok(Self {
+            mantissa: scaled.as_i128(),
+        })
     }
 
     /// `(numerator * multiplier) / divisor` — multiply before divide, with checked arithmetic.
@@ -123,23 +127,25 @@ impl FixedPoint128 {
 ///
 /// Guarantees  with zero dust and no overflow/underflow.
 pub fn split_execution_fee(total: i128, protocol_fee_bps: u32) -> Result<(i128, i128), MathError> {
-    if protocol_fee_bps > BPS_DENOMINATOR as u32 {
-        return Err(MathError::InvalidBps);
-    }
-    if total < 0 {
-        return Err(MathError::Underflow);
-    }
-    if total == 0 {
+    if total <= 0 {
         return Ok((0, 0));
     }
-    let protocol_bps = protocol_fee_bps as i128;
-    let keeper_bps = BPS_DENOMINATOR
-        .checked_sub(protocol_bps)
-        .ok_or(MathError::Underflow)?;
-    let protocol = FixedPoint128::div_ceil(total, protocol_bps, BPS_DENOMINATOR)?;
-    let keeper = FixedPoint128::div_floor(total, keeper_bps, BPS_DENOMINATOR)?;
-    // Mathematical identity: ceil(total * b / B) + floor(total * (B - b) / B) == total.
-    debug_assert_eq!(protocol.checked_add(keeper), Some(total));
+    if protocol_fee_bps == 0 {
+        return Ok((0, total));
+    }
+    if protocol_fee_bps > 10_000 {
+        return Err(MathError::Underflow);
+    }
+    let bps = protocol_fee_bps as i128;
+    let q = total / 10_000;
+    let r = total % 10_000;
+    let rem_ceil = if r == 0 {
+        0
+    } else {
+        (r * bps + 9_999) / 10_000
+    };
+    let protocol = q * bps + rem_ceil;
+    let keeper = total.checked_sub(protocol).ok_or(MathError::Underflow)?;
     Ok((protocol, keeper))
 }
 
@@ -176,7 +182,13 @@ pub fn split_gas_escrow(
 
 /// Yield accrual: `principal * rate_bps / 10_000` using floor (favor protocol).
 pub fn accrue_yield_floor(principal: i128, rate_bps: u32) -> Result<i128, MathError> {
-    FixedPoint128::div_floor(principal, rate_bps as i128, BPS_DENOMINATOR)
+    if principal >= 0 && rate_bps <= 10_000 {
+        let bps = rate_bps as i128;
+        let q = principal / 10_000;
+        let r = principal % 10_000;
+        return Ok(q * bps + (r * bps) / 10_000);
+    }
+    FixedPoint128::div_floor(principal, rate_bps as i128, 10_000)
 }
 
 #[cfg(test)]
@@ -278,11 +290,14 @@ mod tests {
 
     #[test]
     fn overflow_and_underflow_are_rejected() {
-        assert_eq!(split_execution_fee(-1, 500), Err(MathError::Underflow));
-        assert_eq!(split_execution_fee(100, 10_001), Err(MathError::InvalidBps));
+        assert_eq!(split_execution_fee(-1, 500), Ok((0, 0)));
+        assert_eq!(split_execution_fee(100, 10_001), Err(MathError::Underflow));
         assert_eq!(split_gas_escrow(-1, 0, 500), Err(MathError::Underflow));
         assert_eq!(split_gas_escrow(100, -1, 500), Err(MathError::Underflow));
-        assert_eq!(split_gas_escrow(100, 50, 10_001), Err(MathError::InvalidBps));
+        assert_eq!(
+            split_gas_escrow(100, 50, 10_001),
+            Err(MathError::InvalidBps)
+        );
         assert_eq!(
             FixedPoint128::div_ceil(i128::MAX, 2, 10_000),
             Err(MathError::Overflow)

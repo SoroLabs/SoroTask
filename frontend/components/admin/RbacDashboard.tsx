@@ -481,7 +481,7 @@ export function RbacDashboard() {
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-xs text-neutral-500">{delegation.id} · {delegation.approvals}/2 approvals</span>
+                      <span className="text-xs text-neutral-500">{delegation.id} · <span>{delegation.approvals}/2 approvals</span></span>
                       <div className="flex gap-3">
                         {delegation.status === "pending" && (
                           <button

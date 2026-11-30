@@ -384,9 +384,12 @@ function createWsServer(opts = {}) {
     },
     close() {
       clearInterval(heartbeatTimer);
-      for (const socket of wss.clients) {
+      for (const socket of Array.from(wss.clients)) {
         removeClient(socket);
         socket.terminate();
+      }
+      if (wss.clients && typeof wss.clients.clear === 'function') {
+        wss.clients.clear();
       }
       if (activeServer === server) activeServer = null;
       return new Promise((resolve) => wss.close(() => resolve()));

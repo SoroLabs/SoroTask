@@ -37,6 +37,86 @@ import {
 
 const logger = createLogger('useKeeperProfitability');
 
+/** 1 XLM is 10,000,000 stroops. */
+const STROOPS_PER_XLM = 10_000_000;
+
+/**
+ * Soroban prices CPU instructions in 10,000-instruction units: 100 stroops per
+ * unit is the network's reference rate, so `baseFeeStroops` is the price of one
+ * such unit rather than of a single instruction.
+ */
+const GAS_UNITS_PER_FEE_UNIT = 10_000;
+
+export interface KeeperProfitabilityInput {
+  /** Bounty paid for a successful execution, in XLM. */
+  bountyRewardXLM: number;
+  /** CPU instruction limit for the transaction. */
+  gasLimit: number;
+  /** Fee in stroops per 10,000 gas units. */
+  baseFeeStroops: number;
+  /** Non-gas operating costs (RPC, infrastructure) in XLM. */
+  infraOverheadXLM?: number;
+}
+
+export interface KeeperProfitabilityBreakdown {
+  /** Gas cost of the execution, in XLM. */
+  gasCostXLM: number;
+  /** Non-gas operating costs, in XLM. */
+  infraOverheadXLM: number;
+  /** Gas plus overhead, in XLM. */
+  totalCostXLM: number;
+  /** Bounty minus total cost, in XLM. May be negative. */
+  netProfitXLM: number;
+  /** Net profit as a percentage of total cost. */
+  roiPercentage: number;
+  isProfitable: boolean;
+}
+
+/**
+ * Pure profitability model for a single keeper execution.
+ *
+ * Kept free of React so the component can render synchronously on every
+ * keystroke and the economics can be unit tested without a renderer.
+ */
+export function calculateKeeperProfitability(
+  input: KeeperProfitabilityInput,
+): KeeperProfitabilityBreakdown {
+  const bounty =
+    Number.isFinite(input.bountyRewardXLM) && input.bountyRewardXLM > 0
+      ? input.bountyRewardXLM
+      : 0;
+  const gasLimit =
+    Number.isFinite(input.gasLimit) && input.gasLimit > 0 ? input.gasLimit : 0;
+  const baseFee =
+    Number.isFinite(input.baseFeeStroops) && input.baseFeeStroops > 0
+      ? input.baseFeeStroops
+      : 0;
+  const overhead =
+    Number.isFinite(input.infraOverheadXLM) && (input.infraOverheadXLM ?? 0) > 0
+      ? (input.infraOverheadXLM as number)
+      : 0;
+
+  const gasCostXLM =
+    ((gasLimit / GAS_UNITS_PER_FEE_UNIT) * baseFee) / STROOPS_PER_XLM;
+  const totalCostXLM = gasCostXLM + overhead;
+  const netProfitXLM = bounty - totalCostXLM;
+  const roiPercentage =
+    totalCostXLM > 0
+      ? (netProfitXLM / totalCostXLM) * 100
+      : netProfitXLM > 0
+        ? Number.POSITIVE_INFINITY
+        : 0;
+
+  return {
+    gasCostXLM,
+    infraOverheadXLM: overhead,
+    totalCostXLM,
+    netProfitXLM,
+    roiPercentage,
+    isProfitable: netProfitXLM > 0,
+  };
+}
+
 export interface UseKeeperProfitabilityOptions {
   fetcher: EconomicsFetcher;
   config?: Partial<ResilientSourceConfig>;

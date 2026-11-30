@@ -3,6 +3,49 @@ import type {
   ZkProofGenerationOptions,
   ZkProofPayload,
 } from "./types";
+import { WorkerPool } from "./worker-pool";
+
+export class BrowserProver {
+  private workerPool: WorkerPool;
+
+  constructor(config: {
+    workerCount: number;
+    schedule?: (fn: () => void, ms: number) => void;
+    baseDelayMs?: number;
+    maxRetries?: number;
+    congestionMultiplier?: number;
+    now?: () => number;
+  }) {
+    this.workerPool = new WorkerPool({
+      workerCount: config.workerCount,
+      baseDelayMs: config.baseDelayMs ?? 0,
+      maxRetries: config.maxRetries ?? 2,
+      congestionMultiplier: config.congestionMultiplier ?? 1,
+      schedule: config.schedule,
+      now: config.now,
+    });
+  }
+
+  generateProof(
+    taskCondition: string,
+    secretData: string,
+    simulateFailure: boolean = false,
+    simulateCongestion: boolean = false,
+    onStage?: (stage: string, message: string) => void,
+  ) {
+    return this.workerPool.execute(
+      taskCondition,
+      secretData,
+      simulateFailure,
+      simulateCongestion,
+      onStage,
+    );
+  }
+
+  shutdown() {
+    this.workerPool.shutdown();
+  }
+}
 
 export interface ZkArtifactSet {
   wasm: string;
@@ -139,8 +182,14 @@ export class BrowserZkProver {
   }
 
   terminate(): void {
-    this.worker.terminate();
-    this.worker = null;
+    if (this.worker) {
+      try {
+        this.worker.terminate();
+      } catch {
+        /* ignore */
+      }
+      this.worker = null;
+    }
     this.rejectActive?.(new Error("Proof generation was cancelled."));
     this.rejectActive = null;
   }

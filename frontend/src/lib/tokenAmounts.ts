@@ -80,11 +80,8 @@ export function parseUnits(value: string, decimals = STROOPS_DECIMALS): bigint {
     throw new Error(`Token amount supports at most ${decimals} decimal places`);
   }
 
-  return (
+  const result =
     BigInt(whole) * 10n ** BigInt(decimals) +
-    BigInt((fraction + "0".repeat(decimals)).slice(0, decimals) || "0")
-  );
-  const result = BigInt(whole) * 10n ** BigInt(decimals) +
     BigInt((fraction + "0".repeat(decimals)).slice(0, decimals) || "0");
   if (result > MAX_U128) throw new Error("Token amount exceeds the maximum u128 value");
   return result;
@@ -209,7 +206,7 @@ export function convertXlmAmount(
   if (targetCurrency === "XLM") return numericXlm;
 
   const rate = rates[targetCurrency] ?? 1.0;
-  return numericXlm * rate;
+  return Math.round(numericXlm * rate * 1e8) / 1e8;
 }
 
 /**
@@ -261,6 +258,8 @@ export function formatRegionalCurrency(
   } catch {
     return `${value.toFixed(4)} ${currency}`;
   }
+}
+
 function assertUnsigned(value: bigint, name: string): void {
   if (value < 0n || value > MAX_U128) throw new Error(`${name} must fit in unsigned u128`);
 }

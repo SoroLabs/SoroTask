@@ -41,7 +41,7 @@
                   "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAITA4"
                 },
                 {
-                  "i128": "89014"
+                  "i128": "85363"
                 }
               ]
             }
@@ -63,7 +63,7 @@
                   "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAITA4"
                 },
                 {
-                  "i128": "89014"
+                  "i128": "85363"
                 }
               ]
             }
@@ -82,7 +82,7 @@
                       "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM"
                     },
                     {
-                      "i128": "89014"
+                      "i128": "85363"
                     }
                   ]
                 }
@@ -179,7 +179,7 @@
                       "symbol": "voting_power"
                     },
                     "val": {
-                      "i128": "89014"
+                      "i128": "85363"
                     }
                   }
                 ]
@@ -231,7 +231,7 @@
                       "symbol": "amount"
                     },
                     "val": {
-                      "i128": "89014"
+                      "i128": "85363"
                     }
                   },
                   {
@@ -403,7 +403,7 @@
                               "symbol": "total_staked"
                             },
                             "val": {
-                              "i128": "89014"
+                              "i128": "85363"
                             }
                           }
                         ]
@@ -442,7 +442,7 @@
                         ]
                       },
                       "val": {
-                        "i128": "89014"
+                        "i128": "85363"
                       }
                     }
                   ]
@@ -519,7 +519,7 @@
                       "symbol": "amount"
                     },
                     "val": {
-                      "i128": "89014"
+                      "i128": "85363"
                     }
                   },
                   {

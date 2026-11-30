@@ -262,7 +262,6 @@ export default function GraphDemoPage() {
         </p>
       </header>
 
-      <div className="flex flex-wrap items-center gap-3">
       <section className="rounded-xl border border-neutral-800 bg-neutral-950 p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div>

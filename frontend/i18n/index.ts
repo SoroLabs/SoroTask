@@ -15,6 +15,11 @@ import pt from './translations/pt.json';
 import ja from './translations/ja.json';
 import ko from './translations/ko.json';
 import ar from './translations/ar.json';
+import {
+  formatMessage,
+  getPluralCategory,
+  type MessageVariables,
+} from './plural';
 
 export type Locale = 'en' | 'es' | 'pt' | 'fr' | 'zh' | 'ja' | 'ko' | 'ar';
 
@@ -22,11 +27,11 @@ export const SUPPORTED_LOCALES: readonly Locale[] = [
   'en',
   'es',
   'pt',
+  'fr',
   'zh',
   'ja',
   'ko',
   'ar',
-  'fr',
 ];
 
 export const DEFAULT_LOCALE: Locale = 'en';
@@ -40,7 +45,6 @@ const translations: Record<Locale, typeof en> = {
   es,
   pt,
   fr,
-  pt,
   zh,
   ja,
   ko,
@@ -74,7 +78,7 @@ export function getLocaleFlag(locale: Locale): string {
   const flags: Record<Locale, string> = {
     en: '🇺🇸',
     es: '🇪🇸',
-    pt: '🇧🇷',
+    pt: '🇵🇹',
     fr: '🇫🇷',
     zh: '🇨🇳',
     ja: '🇯🇵',
@@ -316,48 +320,56 @@ export function getAvailableLocales(): Array<{
       name: 'English',
       flag: '🇺🇸',
       nativeName: 'English',
+      direction: 'ltr',
     },
     {
       code: 'es',
       name: 'Spanish',
       flag: '🇪🇸',
       nativeName: 'Español',
+      direction: 'ltr',
     },
     {
       code: 'pt',
       name: 'Portuguese',
-      flag: '🇧🇷',
+      flag: '🇵🇹',
       nativeName: 'Português',
+      direction: 'ltr',
     },
     {
       code: 'fr',
       name: 'French',
       flag: '🇫🇷',
       nativeName: 'Français',
+      direction: 'ltr',
     },
     {
       code: 'zh',
       name: 'Chinese',
       flag: '🇨🇳',
       nativeName: '中文',
+      direction: 'ltr',
     },
     {
       code: 'ja',
       name: 'Japanese',
       flag: '🇯🇵',
       nativeName: '日本語',
+      direction: 'ltr',
     },
     {
       code: 'ko',
       name: 'Korean',
       flag: '🇰🇷',
       nativeName: '한국어',
+      direction: 'ltr',
     },
     {
       code: 'ar',
       name: 'Arabic',
       flag: '🇸🇦',
       nativeName: 'العربية',
+      direction: 'rtl',
     },
   ];
 }

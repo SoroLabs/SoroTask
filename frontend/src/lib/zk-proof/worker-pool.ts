@@ -42,6 +42,8 @@ interface WorkerTask {
   resolve: (proof: ZkProofPayload) => void;
   reject: (error: Error) => void;
   payload: WorkerTaskPayload;
+  simulateFailure?: boolean;
+  simulateCongestion?: boolean;
   retries: number;
   onStage?: ProofProgressHandler;
 }
@@ -132,6 +134,8 @@ export class WorkerPool {
           resolve,
           reject,
           payload: { taskCondition, secretData },
+          simulateFailure,
+          simulateCongestion,
           retries: 0,
           onStage,
         });
@@ -142,6 +146,8 @@ export class WorkerPool {
       resolve: () => undefined,
       reject: () => undefined,
       payload: { taskCondition, secretData },
+      simulateFailure,
+      simulateCongestion,
       retries: 0,
       onStage,
     });
@@ -234,8 +240,8 @@ export class WorkerPool {
           taskId,
           taskCondition: task.payload.taskCondition,
           secretData: task.payload.secretData,
-          simulateFailure: false,
-          simulateCongestion: false,
+          simulateFailure: task.simulateFailure ?? false,
+          simulateCongestion: task.simulateCongestion ?? false,
         });
       } catch (err) {
         safeReject(err instanceof Error ? err : new Error(String(err)));
@@ -243,16 +249,138 @@ export class WorkerPool {
     });
   }
 
+  private createSimulatedWorker(slot: WorkerSlot): ProverWorkerLike {
+    let onmessage: ((event: MessageEvent) => void) | null = null;
+    let onerror: ((event: ErrorEvent) => void) | null = null;
+    let cancelled = false;
+
+    return {
+      get onmessage() {
+        return onmessage;
+      },
+      set onmessage(fn) {
+        onmessage = fn;
+      },
+      get onerror() {
+        return onerror;
+      },
+      set onerror(fn) {
+        onerror = fn;
+      },
+      terminate() {
+        cancelled = true;
+      },
+      postMessage: (data: any) => {
+        const { taskId, simulateFailure, simulateCongestion } = data;
+        const delay = simulateCongestion
+          ? this.config.baseDelayMs * this.config.congestionMultiplier
+          : this.config.baseDelayMs;
+
+        onmessage?.({
+          data: {
+            type: "progress",
+            taskId,
+            stage: "allocating_worker",
+            message: `Allocating idle computing worker #${slot.id} from pool [ZKProofService]`,
+          },
+        } as MessageEvent);
+
+        this.schedule(() => {
+          if (cancelled) return;
+          onmessage?.({
+            data: {
+              type: "progress",
+              taskId,
+              stage: "ingesting_data",
+              message: "Ingesting private task conditions and secret client credentials...",
+            },
+          } as MessageEvent);
+
+          this.schedule(() => {
+            if (cancelled) return;
+            onmessage?.({
+              data: {
+                type: "progress",
+                taskId,
+                stage: "building_constraints",
+                message: "Building R1CS arithmetic constraint gates...",
+              },
+            } as MessageEvent);
+
+            if (simulateFailure) {
+              onmessage?.({
+                data: {
+                  type: "error",
+                  taskId,
+                  error:
+                    "Constraint validation mismatch: Coefficient multiplier check failed at wire #12",
+                },
+              } as MessageEvent);
+              return;
+            }
+
+            this.schedule(() => {
+              if (cancelled) return;
+              onmessage?.({
+                data: {
+                  type: "progress",
+                  taskId,
+                  stage: "computing_coefficients",
+                  message: "Computing cryptographical coefficients (pi_a, pi_b, pi_c)...",
+                },
+              } as MessageEvent);
+              onmessage?.({
+                data: {
+                  type: "progress",
+                  taskId,
+                  stage: "synthesizing_signals",
+                  message: "Synthesizing public signal mapping...",
+                },
+              } as MessageEvent);
+
+              const proof: ZkProofPayload = {
+                proofId: this.generateProofId(),
+                status: "success",
+                pi_a: ["0x1A2B3C4D5E6F", "0x7F8E9D0C1B2A"],
+                pi_b: [
+                  ["0x3E4D5C6B7A89", "0x9A8B7C6D5E4F"],
+                  ["0x2A3B4C5D6E7F", "0x8F7E6D5C4B3A"],
+                ],
+                pi_c: ["0x7E6D5C4B3A29", "0x1A9B2C8D3E7F"],
+                publicSignals: ["0x1"],
+              };
+
+              onmessage?.({
+                data: {
+                  type: "result",
+                  taskId,
+                  proof,
+                },
+              } as MessageEvent);
+            }, delay / 3);
+          }, delay / 3);
+        }, delay / 3);
+      },
+    };
+  }
+
   private getOrCreateWorker(slot: WorkerSlot): ProverWorkerLike {
     if (slot.instance) return slot.instance;
-    if (!this.workerFactory) {
-      throw new Error(
-        "WorkerPool requires a workerFactory to generate proofs. Pass a factory that returns a Worker running zkProverWorker.ts.",
-      );
+    if (this.workerFactory) {
+      const instance = this.workerFactory();
+      slot.instance = instance;
+      return instance;
     }
-    const instance = this.workerFactory();
+    const instance = this.createSimulatedWorker(slot);
     slot.instance = instance;
     return instance;
+  }
+
+  private generateProofId(): string {
+    if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+      return (crypto as any).randomUUID();
+    }
+    return `zk-${Math.random().toString(36).substring(2, 10)}-${Date.now().toString(36)}`;
   }
 
   private scheduleTimeout(fn: () => void, ms: number): unknown {

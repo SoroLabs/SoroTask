@@ -20,6 +20,7 @@ describe("E2E Helpers & Mock Wallet Provider", () => {
     const mockPage = {
       addInitScript: jest.fn(),
       getByTestId: jest.fn(() => ({
+        waitFor: jest.fn().mockResolvedValue(undefined),
         isVisible: jest.fn().mockResolvedValue(true),
         click: jest.fn().mockResolvedValue(undefined),
       })),

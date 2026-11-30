@@ -8,3 +8,8 @@
 # Format: <commit>:<line>:<rule> or <rule_name>
 
 # Add mock keys used in tests or documentation here
+dce442266282cab9c8b3b985e82be9c07946c765:keeper/src/keyRotation.js:generic-api-key:408
+c0375af543035fc2d0ca210e4d8226c03799f4fd:scripts/setup-contracts.sh:generic-api-key:158
+434e7ae39c41495a1329caa2744bbe9713447bed:frontend/src/components/AllowanceManager.tsx:generic-api-key:36
+434e7ae39c41495a1329caa2744bbe9713447bed:frontend/src/components/AllowanceManager.tsx:generic-api-key:50
+434e7ae39c41495a1329caa2744bbe9713447bed:frontend/src/components/AllowanceManager.tsx:generic-api-key:64

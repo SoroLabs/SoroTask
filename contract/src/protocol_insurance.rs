@@ -12,12 +12,12 @@
 //! - Waterfall haircut logic to prevent fund drain
 //! - Risk tranches for different coverage levels
 
-use soroban_sdk::{Address, Bytes, Env, Symbol, Vec, panic_with_error};
+use soroban_sdk::{panic_with_error, Address, Bytes, Env, Symbol, Vec};
 
-use crate::DataKey;
 use crate::insurance::{
     claimable_balance, liquid_surplus_balance, record_claim_payment, record_premium,
 };
+use crate::DataKey;
 use crate::Error;
 
 /// Minimum stake required to become an insurance underwriter
@@ -160,7 +160,11 @@ pub struct InsurancePoolStats {
 /// Initializes the insurance pool with default tranches.
 fn initialize_tranches(env: &Env) {
     // Only initialize if not already set
-    if env.storage().instance().has(&DataKey::InsuranceTrancheInitialized) {
+    if env
+        .storage()
+        .instance()
+        .has(&DataKey::InsuranceTrancheInitialized)
+    {
         return;
     }
 
@@ -218,15 +222,14 @@ fn increment_claim_counter(env: &Env) -> u64 {
 
 /// Loads an underwriter's stake record.
 fn load_underwriter(env: &Env, underwriter: &Address) -> Option<UnderwriterStake> {
-    let mut stake: UnderwriterStake = env.storage()
+    let mut stake: UnderwriterStake = env
+        .storage()
         .persistent()
         .get(&DataKey::InsuranceUnderwriter(underwriter.clone()))?;
     let (tranche_id, epoch, snapshot) = env
         .storage()
         .persistent()
-        .get::<_, (u32, u32, u32)>(&DataKey::InsuranceUnderwriterPosition(
-            underwriter.clone(),
-        ))
+        .get::<_, (u32, u32, u32)>(&DataKey::InsuranceUnderwriterPosition(underwriter.clone()))
         .unwrap_or((
             calculate_tranche(stake.staked_amount),
             tranche_epoch(env, calculate_tranche(stake.staked_amount)),
@@ -283,9 +286,7 @@ fn calculate_tranche(stake_amount: i128) -> u32 {
 fn underwriter_tranche(env: &Env, underwriter: &Address) -> Option<u32> {
     env.storage()
         .persistent()
-        .get::<_, (u32, u32, u32)>(&DataKey::InsuranceUnderwriterPosition(
-            underwriter.clone(),
-        ))
+        .get::<_, (u32, u32, u32)>(&DataKey::InsuranceUnderwriterPosition(underwriter.clone()))
         .map(|(tranche_id, _, _)| tranche_id)
 }
 
@@ -330,9 +331,10 @@ fn advance_tranche_epoch(env: &Env, tranche_id: u32) {
     env.storage()
         .instance()
         .set(&DataKey::InsuranceTrancheEpoch(tranche_id), &epoch);
-    env.storage()
-        .instance()
-        .set(&DataKey::InsuranceTrancheIndex(tranche_id), &TRANCHE_INDEX_SCALE);
+    env.storage().instance().set(
+        &DataKey::InsuranceTrancheIndex(tranche_id),
+        &TRANCHE_INDEX_SCALE,
+    );
 }
 
 fn scale_by_index(amount: i128, index: u32, snapshot: u32) -> i128 {
@@ -389,9 +391,7 @@ fn apply_tranche_loss(env: &Env, tranche_id: u32, amount: i128) {
         &total_stake.saturating_sub(accounted_loss),
     );
     let mut stats = get_insurance_pool_stats(env);
-    stats.total_underwriter_stake = stats
-        .total_underwriter_stake
-        .saturating_sub(accounted_loss);
+    stats.total_underwriter_stake = stats.total_underwriter_stake.saturating_sub(accounted_loss);
     save_insurance_pool_stats(env, &stats);
 }
 
@@ -407,9 +407,7 @@ fn ratio_index_ceil(numerator: i128, denominator: i128) -> u32 {
         let remainder = denominator % TRANCHE_INDEX_SCALE as i128;
         let threshold = quotient
             .saturating_mul(middle as i128)
-            .saturating_add(
-                remainder.saturating_mul(middle as i128) / TRANCHE_INDEX_SCALE as i128,
-            );
+            .saturating_add(remainder.saturating_mul(middle as i128) / TRANCHE_INDEX_SCALE as i128);
         if threshold >= numerator {
             high = middle;
         } else {
@@ -435,11 +433,12 @@ pub fn stake_as_underwriter(env: &Env, underwriter: &Address, amount: i128) -> u
     }
 
     // Transfer stake amount from underwriter
-    let token_address = env.storage()
+    let token_address = env
+        .storage()
         .instance()
         .get(&DataKey::Token)
         .unwrap_or_else(|| panic_with_error!(env, Error::NotInitialized));
-    
+
     let token_client = soroban_sdk::token::Client::new(env, &token_address);
     token_client.transfer(underwriter, &env.current_contract_address(), &amount);
 
@@ -475,7 +474,8 @@ pub fn stake_as_underwriter(env: &Env, underwriter: &Address, amount: i128) -> u
     save_underwriter_in_tranche(env, underwriter, &stake, tranche);
 
     // Update total underwriter stake
-    let total_stake: i128 = env.storage()
+    let total_stake: i128 = env
+        .storage()
         .instance()
         .get(&DataKey::TotalInsuranceUnderwriterStake)
         .unwrap_or(0);
@@ -488,10 +488,7 @@ pub fn stake_as_underwriter(env: &Env, underwriter: &Address, amount: i128) -> u
     save_insurance_pool_stats(env, &stats);
 
     env.events().publish(
-        (
-            Symbol::new(env, "UnderwriterStaked"),
-            underwriter.clone(),
-        ),
+        (Symbol::new(env, "UnderwriterStaked"), underwriter.clone()),
         (amount, tranche),
     );
 
@@ -506,7 +503,7 @@ pub fn stake_as_underwriter(env: &Env, underwriter: &Address, amount: i128) -> u
 ///
 /// # Returns
 /// * The actual amount unstaked (may be less if exposure exists)
-pub fn unstake_as_underwriter(env: &Env, underwriter: &Address, amount: i128) -> i128 {
+pub fn unstake_as_underwriter(env: &Env, underwriter: &Address, mut amount: i128) -> i128 {
     underwriter.require_auth();
 
     if amount <= 0 {
@@ -560,33 +557,35 @@ pub fn unstake_as_underwriter(env: &Env, underwriter: &Address, amount: i128) ->
     save_underwriter_in_tranche(env, underwriter, &stake, new_tranche);
 
     // Return funds to underwriter
-    let token_address = env.storage()
+    let token_address = env
+        .storage()
         .instance()
         .get(&DataKey::Token)
         .unwrap_or_else(|| panic_with_error!(env, Error::NotInitialized));
-    
+
     let token_client = soroban_sdk::token::Client::new(env, &token_address);
-    token_client.transfer(&env.current_contract_address(), underwriter, &unstake_amount);
+    token_client.transfer(
+        &env.current_contract_address(),
+        underwriter,
+        &unstake_amount,
+    );
 
     // Update total stake
-    let total_stake: i128 = env.storage()
+    let total_stake: i128 = env
+        .storage()
         .instance()
         .get(&DataKey::TotalInsuranceUnderwriterStake)
         .unwrap_or(0);
-    env.storage()
-        .instance()
-        .set(&DataKey::TotalInsuranceUnderwriterStake, &(total_stake.saturating_sub(unstake_amount)));
+    env.storage().instance().set(
+        &DataKey::TotalInsuranceUnderwriterStake,
+        &(total_stake.saturating_sub(unstake_amount)),
+    );
     let mut stats = get_insurance_pool_stats(env);
-    stats.total_underwriter_stake = stats
-        .total_underwriter_stake
-        .saturating_sub(unstake_amount);
+    stats.total_underwriter_stake = stats.total_underwriter_stake.saturating_sub(unstake_amount);
     save_insurance_pool_stats(env, &stats);
 
     env.events().publish(
-        (
-            Symbol::new(env, "UnderwriterUnstaked"),
-            underwriter.clone(),
-        ),
+        (Symbol::new(env, "UnderwriterUnstaked"), underwriter.clone()),
         unstake_amount,
     );
 
@@ -663,10 +662,7 @@ pub fn submit_insurance_claim(
     save_insurance_pool_stats(env, &stats);
 
     env.events().publish(
-        (
-            Symbol::new(env, "InsuranceClaimSubmitted"),
-            claim_id,
-        ),
+        (Symbol::new(env, "InsuranceClaimSubmitted"), claim_id),
         (claimant.clone(), task_id, claim_amount),
     );
 
@@ -704,7 +700,8 @@ pub fn certify_insurance_claim(
         panic_with_error!(env, Error::InsufficientBalance);
     }
 
-    let mut claim: ProtocolInsuranceClaim = env.storage()
+    let mut claim: ProtocolInsuranceClaim = env
+        .storage()
         .persistent()
         .get(&DataKey::ProtocolInsuranceClaim(claim_id))
         .unwrap_or_else(|| panic_with_error!(env, Error::TaskNotFound));
@@ -736,10 +733,7 @@ pub fn certify_insurance_claim(
     );
 
     env.events().publish(
-        (
-            Symbol::new(env, "InsuranceClaimCertified"),
-            claim_id,
-        ),
+        (Symbol::new(env, "InsuranceClaimCertified"), claim_id),
         (approved_amount, risk_level),
     );
 
@@ -755,7 +749,8 @@ pub fn certify_insurance_claim(
 /// # Arguments
 /// * `claim_id` - The claim to process
 pub fn process_insurance_claim(env: &Env, claim_id: u64) -> i128 {
-    let mut claim: ProtocolInsuranceClaim = env.storage()
+    let mut claim: ProtocolInsuranceClaim = env
+        .storage()
         .persistent()
         .get(&DataKey::ProtocolInsuranceClaim(claim_id))
         .unwrap_or_else(|| panic_with_error!(env, Error::TaskNotFound));
@@ -787,13 +782,18 @@ pub fn process_insurance_claim(env: &Env, claim_id: u64) -> i128 {
     let (payout_amount, funded_amount) = execute_waterfall_payout(env, claim.approved_amount);
 
     // Transfer payout to claimant
-    let token_address = env.storage()
+    let token_address = env
+        .storage()
         .instance()
         .get(&DataKey::Token)
         .unwrap_or_else(|| panic_with_error!(env, Error::NotInitialized));
-    
+
     let token_client = soroban_sdk::token::Client::new(env, &token_address);
-    token_client.transfer(&env.current_contract_address(), &claim.claimant, &payout_amount);
+    token_client.transfer(
+        &env.current_contract_address(),
+        &claim.claimant,
+        &payout_amount,
+    );
 
     // Record the payment
     record_claim_payment(env, funded_amount);
@@ -814,10 +814,7 @@ pub fn process_insurance_claim(env: &Env, claim_id: u64) -> i128 {
     save_insurance_pool_stats(env, &stats);
 
     env.events().publish(
-        (
-            Symbol::new(env, "InsuranceClaimPaid"),
-            claim_id,
-        ),
+        (Symbol::new(env, "InsuranceClaimPaid"), claim_id),
         payout_amount,
     );
 
@@ -914,7 +911,8 @@ pub fn reject_insurance_claim(env: &Env, claim_id: u64, reason: Bytes) {
         .unwrap_or_else(|| panic_with_error!(env, Error::NotInitialized));
     admin.require_auth();
 
-    let mut claim: ProtocolInsuranceClaim = env.storage()
+    let mut claim: ProtocolInsuranceClaim = env
+        .storage()
         .persistent()
         .get(&DataKey::ProtocolInsuranceClaim(claim_id))
         .unwrap_or_else(|| panic_with_error!(env, Error::TaskNotFound));
@@ -937,10 +935,7 @@ pub fn reject_insurance_claim(env: &Env, claim_id: u64, reason: Bytes) {
     save_insurance_pool_stats(env, &stats);
 
     env.events().publish(
-        (
-            Symbol::new(env, "InsuranceClaimRejected"),
-            claim_id,
-        ),
+        (Symbol::new(env, "InsuranceClaimRejected"), claim_id),
         reason,
     );
 }
@@ -961,7 +956,7 @@ pub fn accrue_protocol_fees(env: &Env, fee_amount: i128) -> i128 {
     }
 
     let allocation = fee_amount * INSURANCE_FEE_ALLOCATION_BPS as i128 / 10000;
-    
+
     if allocation > 0 {
         record_premium(env, allocation);
     }
@@ -993,11 +988,12 @@ pub fn claim_underwriter_rewards(env: &Env, underwriter: &Address) -> i128 {
     save_underwriter(env, underwriter, &stake);
 
     // Transfer rewards
-    let token_address = env.storage()
+    let token_address = env
+        .storage()
         .instance()
         .get(&DataKey::Token)
         .unwrap_or_else(|| panic_with_error!(env, Error::NotInitialized));
-    
+
     let token_client = soroban_sdk::token::Client::new(env, &token_address);
     token_client.transfer(&env.current_contract_address(), underwriter, &rewards);
 
@@ -1053,7 +1049,7 @@ pub fn get_risk_tranches(env: &Env) -> Vec<RiskTranche> {
     env.storage()
         .instance()
         .get(&DataKey::InsuranceTranches)
-        .unwrap_or_else(Vec::new)
+        .unwrap_or_else(|| Vec::new(env))
 }
 
 /// Returns the current principal in a tranche.
@@ -1064,12 +1060,19 @@ pub fn get_tranche_capital(env: &Env, tranche_id: u32) -> i128 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use soroban_sdk::testutils::Address as _;
 
     #[test]
     fn test_tranche_calculation() {
         assert_eq!(calculate_tranche(500), JUNIOR_TRANCHE_ID);
-        assert_eq!(calculate_tranche(SENIOR_TRANCHE_MIN_STAKE - 1), JUNIOR_TRANCHE_ID);
-        assert_eq!(calculate_tranche(SENIOR_TRANCHE_MIN_STAKE), SENIOR_TRANCHE_ID);
+        assert_eq!(
+            calculate_tranche(SENIOR_TRANCHE_MIN_STAKE - 1),
+            JUNIOR_TRANCHE_ID
+        );
+        assert_eq!(
+            calculate_tranche(SENIOR_TRANCHE_MIN_STAKE),
+            SENIOR_TRANCHE_ID
+        );
     }
 
     #[test]
@@ -1082,14 +1085,18 @@ mod tests {
 
     #[test]
     fn test_full_loss_cannot_overdraw_tranches() {
-        assert_eq!(waterfall_allocation(400, 100, 100, 200), Some((100, 100, 200)));
+        assert_eq!(
+            waterfall_allocation(400, 100, 100, 200),
+            Some((100, 100, 200))
+        );
         assert_eq!(waterfall_allocation(401, 100, 100, 200), None);
     }
 
     #[test]
     fn test_tranche_loss_haircut_preserves_remaining_senior_balance() {
         let env = Env::default();
-        env.as_contract(&Address::generate(&env), || {
+        let contract_id = env.register(crate::SoroTaskContract, ());
+        env.as_contract(&contract_id, || {
             change_tranche_capital(&env, JUNIOR_TRANCHE_ID, 100);
             change_tranche_capital(&env, SENIOR_TRANCHE_ID, 200);
             apply_tranche_loss(&env, JUNIOR_TRANCHE_ID, 100);
@@ -1102,13 +1109,18 @@ mod tests {
     #[test]
     fn test_partial_loss_haircuts_underwriter_value_proportionally() {
         let env = Env::default();
-        env.as_contract(&Address::generate(&env), || {
+        let contract_id = env.register(crate::SoroTaskContract, ());
+        env.as_contract(&contract_id, || {
             change_tranche_capital(&env, JUNIOR_TRANCHE_ID, 10_000);
             apply_tranche_loss(&env, JUNIOR_TRANCHE_ID, 2_500);
 
             assert_eq!(tranche_capital(&env, JUNIOR_TRANCHE_ID), 7_500);
             assert_eq!(
-                scale_by_index(10_000, tranche_index(&env, JUNIOR_TRANCHE_ID), 10_000),
+                scale_by_index(
+                    10_000,
+                    tranche_index(&env, JUNIOR_TRANCHE_ID),
+                    TRANCHE_INDEX_SCALE
+                ),
                 7_500
             );
         });
@@ -1123,8 +1135,9 @@ mod tests {
     #[test]
     fn test_wiped_tranche_epoch_does_not_restore_old_underwriter_value() {
         let env = Env::default();
+        let contract_id = env.register(crate::SoroTaskContract, ());
         let underwriter = Address::generate(&env);
-        env.as_contract(&Address::generate(&env), || {
+        env.as_contract(&contract_id, || {
             let stake = UnderwriterStake {
                 underwriter: underwriter.clone(),
                 staked_amount: 100,
@@ -1134,10 +1147,9 @@ mod tests {
                 last_updated: 0,
                 is_active: true,
             };
-            env.storage().persistent().set(
-                &DataKey::InsuranceUnderwriter(underwriter.clone()),
-                &stake,
-            );
+            env.storage()
+                .persistent()
+                .set(&DataKey::InsuranceUnderwriter(underwriter.clone()), &stake);
             env.storage().persistent().set(
                 &DataKey::InsuranceUnderwriterPosition(underwriter.clone()),
                 &(JUNIOR_TRANCHE_ID, 0u32, TRANCHE_INDEX_SCALE),
@@ -1146,7 +1158,10 @@ mod tests {
             apply_tranche_loss(&env, JUNIOR_TRANCHE_ID, 100);
             change_tranche_capital(&env, JUNIOR_TRANCHE_ID, 100);
 
-            assert_eq!(load_underwriter(&env, &underwriter).unwrap().staked_amount, 0);
+            assert_eq!(
+                load_underwriter(&env, &underwriter).unwrap().staked_amount,
+                0
+            );
         });
     }
 }

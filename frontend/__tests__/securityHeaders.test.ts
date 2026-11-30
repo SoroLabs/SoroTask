@@ -1,3 +1,6 @@
+/**
+ * @jest-environment node
+ */
 import nextConfig from "../next.config";
 import { generateCsp } from "../lib/csp-generator";
 

@@ -94,7 +94,7 @@ describe("sandboxed plugin runtime", () => {
         version: manifest.version,
         context: { workspaceId: "workspace-1" },
       },
-      "*",
+      "https://plugins.example.com",
     );
   });
 });

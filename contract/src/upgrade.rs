@@ -11,7 +11,7 @@
 //! - Users have 48 hours to inspect changes and withdraw funds
 //! - Emergency guardians can freeze upgrades during the timelock
 
-use soroban_sdk::{panic_with_error, Address, Bytes, BytesN, Env, Symbol};
+use soroban_sdk::{panic_with_error, Address, Bytes, BytesN, Env, Symbol, Vec};
 
 use crate::admin::{require_proxy_admin, set_proxy_config};
 use crate::storage::{self, STORAGE_SCHEMA_VERSION};
@@ -440,7 +440,7 @@ pub fn emergency_freeze_upgrade(env: &Env, guardian: &Address, reason: Option<By
     // Verify caller is a guardian
     let mut is_guardian = false;
     for g in guardian_config.guardians.iter() {
-        if *g == *guardian {
+        if &g == guardian {
             is_guardian = true;
             break;
         }
@@ -493,7 +493,7 @@ pub fn emergency_unfreeze_upgrade(
     let mut valid_signatures = 0;
     for sig in signatures.iter() {
         for g in guardian_config.guardians.iter() {
-            if *g == sig.guardian {
+            if g == sig.guardian {
                 valid_signatures += 1;
                 break;
             }
@@ -538,7 +538,7 @@ pub fn get_upgrade_for_inspection(env: &Env) -> Option<(BytesN<32>, u64, u64, bo
     get_public_proposal(env).map(|p| {
         (
             p.inner.new_wasm_hash,
-            p.inner.expected_version,
+            p.inner.expected_version as u64,
             p.inner.execute_after,
             p.emergency_frozen,
             p.change_description,

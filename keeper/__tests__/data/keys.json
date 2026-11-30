@@ -1,16 +1,18 @@
 {
   "testkey": {
     "keyId": "testkey",
-    "publicPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEADROslPKMgTnpPenJHCMVWg7tu9o3InVpoeLt/jZw9Ks=\n-----END PUBLIC KEY-----\n",
+    "publicPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA43+PPDLOVXI5+7OSGvXMXrC5Dj9fVmhXcXRAlJR+jL0=\n-----END PUBLIC KEY-----\n",
     "algorithm": "ed25519",
     "active": true,
-    "createdAt": "2026-09-14T12:30:59.160Z"
+    "createdAt": "2026-11-30T21:50:43.357Z",
+    "fingerprint": "ad5e69816939da525f738f41ae267e91b2355ebb7298e4896981e3d20986581a"
   },
   "k1": {
     "keyId": "k1",
-    "publicPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAO5F1abrkIZQEnjiYbYOBkJRXb7gdPtGz0ZOhwxhIMK0=\n-----END PUBLIC KEY-----\n",
+    "publicPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAsjCez9Crg7pfKltDtmkqdtBfVdjR4GJJq56L6N3IgAs=\n-----END PUBLIC KEY-----\n",
     "algorithm": "ed25519",
     "active": true,
-    "createdAt": "2026-09-14T12:30:59.168Z"
+    "createdAt": "2026-11-30T21:50:43.360Z",
+    "fingerprint": "d4741a5157569b89cd18d8da363d049e51a8fe29f96d015c3f7126e4cb737ea5"
   }
 }

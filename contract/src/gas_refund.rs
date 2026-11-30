@@ -119,9 +119,10 @@ fn load_yield_accumulator(env: &Env, creator: &Address, name: &Bytes) -> Option<
 
 /// Saves a yield accumulator.
 fn save_yield_accumulator(env: &Env, creator: &Address, name: &Bytes, acc: &YieldAccumulator) {
-    env.storage()
-        .persistent()
-        .set(&DataKey::YieldAccumulator(creator.clone(), name.clone()), acc);
+    env.storage().persistent().set(
+        &DataKey::YieldAccumulator(creator.clone(), name.clone()),
+        acc,
+    );
 }
 
 /// Gets the default yield accumulator for a creator.
@@ -213,9 +214,10 @@ pub fn record_gas_consumption(
         execution_success,
         executed_at: env.ledger().timestamp(),
     };
-    env.storage()
-        .persistent()
-        .set(&DataKey::GasConsumption(task_id, env.ledger().sequence()), &record);
+    env.storage().persistent().set(
+        &DataKey::GasConsumption(task_id, env.ledger().sequence()),
+        &record,
+    );
 
     // Credit refund to creator's yield accumulator
     if refund_amount > 0 {
@@ -231,10 +233,7 @@ pub fn record_gas_consumption(
     update_gas_usage_stats(env, gas_consumed, refund_amount, 0);
 
     env.events().publish(
-        (
-            Symbol::new(env, "GasConsumptionRecorded"),
-            task_id,
-        ),
+        (Symbol::new(env, "GasConsumptionRecorded"), task_id),
         (gas_allocated, gas_consumed, refund_amount),
     );
 
@@ -245,7 +244,10 @@ pub fn record_gas_consumption(
 ///
 /// Guarantees: `refund * GAS_PRICE_SCALE + dust == unused_gas * base_fee`
 /// with checked arithmetic preventing overflow and underflow.
-pub fn calculate_refund_with_dust(unused_gas: i128, base_fee: i128) -> Result<(i128, i128), MathError> {
+pub fn calculate_refund_with_dust(
+    unused_gas: i128,
+    base_fee: i128,
+) -> Result<(i128, i128), MathError> {
     if unused_gas < 0 || base_fee < 0 {
         return Err(MathError::Underflow);
     }
@@ -338,10 +340,7 @@ fn credit_refund_to_accumulator(env: &Env, creator: &Address, amount: i128) {
     save_yield_accumulator(env, creator, &name, &accumulator);
 
     env.events().publish(
-        (
-            Symbol::new(env, "RefundCredited"),
-            creator.clone(),
-        ),
+        (Symbol::new(env, "RefundCredited"), creator.clone()),
         amount,
     );
 }
@@ -353,7 +352,8 @@ fn credit_refund_to_accumulator(env: &Env, creator: &Address, amount: i128) {
 /// * `creator` - The task creator
 /// * `unused_gas` - Unused gas from execution
 fn update_dust_record(env: &Env, task_id: u64, creator: &Address, unused_gas: i128) {
-    let mut dust = match env.storage()
+    let mut dust = match env
+        .storage()
         .persistent()
         .get::<DataKey, DustRecord>(&DataKey::TaskDust(task_id))
     {
@@ -393,7 +393,8 @@ fn update_dust_record(env: &Env, task_id: u64, creator: &Address, unused_gas: i1
 /// # Returns
 /// * The amount of dust swept
 pub fn sweep_task_dust(env: &Env, task_id: u64, creator: &Address) -> i128 {
-    let mut dust = match env.storage()
+    let mut dust = match env
+        .storage()
         .persistent()
         .get::<DataKey, DustRecord>(&DataKey::TaskDust(task_id))
     {
@@ -431,10 +432,7 @@ pub fn sweep_task_dust(env: &Env, task_id: u64, creator: &Address) -> i128 {
         .set(&DataKey::TaskDust(task_id), &dust);
 
     env.events().publish(
-        (
-            Symbol::new(env, "DustSwept"),
-            task_id,
-        ),
+        (Symbol::new(env, "DustSwept"), task_id),
         (dust_amount, sweep_value),
     );
 
@@ -444,7 +442,8 @@ pub fn sweep_task_dust(env: &Env, task_id: u64, creator: &Address) -> i128 {
 /// Checks if a task is being retired (used to force dust sweep).
 fn is_task_retiring(env: &Env, task_id: u64) -> bool {
     // Check if task status is retired or expired
-    if let Some(status) = env.storage()
+    if let Some(status) = env
+        .storage()
         .persistent()
         .get::<DataKey, crate::TaskStatus>(&DataKey::TaskStatus(task_id))
     {
@@ -460,7 +459,8 @@ fn is_task_retiring(env: &Env, task_id: u64) -> bool {
 /// * `refunds_issued` - Refunds issued this period
 /// * `dust_swept` - Dust swept this period
 fn update_gas_usage_stats(env: &Env, gas_consumed: i128, refunds_issued: i128, dust_swept: i128) {
-    let mut stats: GasUsageStats = env.storage()
+    let mut stats: GasUsageStats = env
+        .storage()
         .instance()
         .get(&DataKey::GasUsageStats)
         .unwrap_or(GasUsageStats {
@@ -497,19 +497,19 @@ fn update_gas_usage_stats(env: &Env, gas_consumed: i128, refunds_issued: i128, d
 /// # Returns
 /// * Total dust swept across all tasks
 pub fn batch_sweep_dust(env: &Env, task_ids: Vec<u64>) -> i128 {
-    let mut total_swept = 0;
+    let mut total_swept: i128 = 0;
     let mut i = 0;
 
     while i < task_ids.len() {
         let task_id = task_ids.get(i).unwrap();
-        
+
         // Get creator from task config (simplified - would need actual lookup)
         // In production, fetch from task storage
-        if let Some(config) = crate::task::get_config(env, *task_id) {
-            let swept = sweep_task_dust(env, *task_id, &config.creator);
+        if let Some(config) = crate::task::get_config(env, task_id) {
+            let swept = sweep_task_dust(env, task_id, &config.creator);
             total_swept = total_swept.saturating_add(swept);
         }
-        
+
         i += 1;
     }
 
@@ -543,7 +543,8 @@ pub fn harvest_yield_accumulator(env: &Env, creator: &Address, name: Option<Byte
     }
 
     // Transfer accumulated amount to creator
-    let token_address = env.storage()
+    let token_address = env
+        .storage()
         .instance()
         .get(&DataKey::Token)
         .unwrap_or_else(|| panic_with_error!(env, Error::NotInitialized));
@@ -557,10 +558,7 @@ pub fn harvest_yield_accumulator(env: &Env, creator: &Address, name: Option<Byte
     save_yield_accumulator(env, creator, &acc_name, &accumulator);
 
     env.events().publish(
-        (
-            Symbol::new(env, "YieldHarvested"),
-            creator.clone(),
-        ),
+        (Symbol::new(env, "YieldHarvested"), creator.clone()),
         amount,
     );
 
@@ -613,9 +611,7 @@ pub fn get_gas_usage_stats(env: &Env) -> GasUsageStats {
 /// # Returns
 /// * Dust record if exists
 pub fn get_task_dust(env: &Env, task_id: u64) -> Option<DustRecord> {
-    env.storage()
-        .persistent()
-        .get(&DataKey::TaskDust(task_id))
+    env.storage().persistent().get(&DataKey::TaskDust(task_id))
 }
 
 /// Queries a specific gas consumption record.
@@ -626,7 +622,11 @@ pub fn get_task_dust(env: &Env, task_id: u64) -> Option<DustRecord> {
 ///
 /// # Returns
 /// * Gas consumption record if exists
-pub fn get_gas_consumption_record(env: &Env, task_id: u64, sequence: u32) -> Option<GasConsumptionRecord> {
+pub fn get_gas_consumption_record(
+    env: &Env,
+    task_id: u64,
+    sequence: u32,
+) -> Option<GasConsumptionRecord> {
     env.storage()
         .persistent()
         .get(&DataKey::GasConsumption(task_id, sequence))
@@ -705,8 +705,14 @@ mod tests {
         let (refund, dust) = calculate_refund_with_dust(333, 1_001).unwrap();
         assert_eq!(refund * GAS_PRICE_SCALE + dust, 333 * 1_001);
         assert!(dust >= 0 && dust < GAS_PRICE_SCALE);
-        assert_eq!(calculate_refund_with_dust(-1, 1000), Err(MathError::Underflow));
-        assert_eq!(calculate_refund_with_dust(1000, -1), Err(MathError::Underflow));
+        assert_eq!(
+            calculate_refund_with_dust(-1, 1000),
+            Err(MathError::Underflow)
+        );
+        assert_eq!(
+            calculate_refund_with_dust(1000, -1),
+            Err(MathError::Underflow)
+        );
         assert_eq!(
             calculate_refund_with_dust(i128::MAX, 2),
             Err(MathError::Overflow)
@@ -718,7 +724,10 @@ mod tests {
         let split = calculate_escrow_settlement(10_000, 7_777, 333).unwrap();
         assert_eq!(split.protocol_fee + split.keeper_reward, 7_777);
         assert_eq!(split.refund_amount, 2_223);
-        assert_eq!(split.protocol_fee + split.keeper_reward + split.refund_amount, 10_000);
+        assert_eq!(
+            split.protocol_fee + split.keeper_reward + split.refund_amount,
+            10_000
+        );
     }
 
     proptest! {

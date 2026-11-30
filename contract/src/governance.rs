@@ -827,7 +827,7 @@ pub fn configure_slashing(
     admin.require_auth();
 
     let gov_config = load_config(env);
-    if gov_config.admin != Address::from_u32(0) && gov_config.admin != *admin {
+    if gov_config.admin != env.current_contract_address() && gov_config.admin != *admin {
         panic_with_error!(env, Error::Unauthorized);
     }
 
@@ -871,9 +871,10 @@ pub fn load_keeper_stake_account(env: &Env, keeper: &Address) -> Option<KeeperSt
 
 /// Save a keeper's active bonded stake account.
 fn save_keeper_stake_account(env: &Env, account: &KeeperStakeAccount) {
-    env.storage()
-        .persistent()
-        .set(&DataKey::KeeperStakeAccount(account.keeper.clone()), account);
+    env.storage().persistent().set(
+        &DataKey::KeeperStakeAccount(account.keeper.clone()),
+        account,
+    );
 }
 
 /// Register a keeper with a minimum bonded stake and Ed25519 public key (SC-FINAL-15 Easy).
@@ -1056,11 +1057,7 @@ pub fn withdraw_keeper_bond(env: &Env, keeper: &Address, amount: i128) -> Keeper
 /// Formula:
 /// `effective_bps = min(base_missed_penalty_bps + (consecutive_misses + missed_windows - 1) * escalation_bps, max_missed_penalty_bps)`
 /// `penalty = active_bond * effective_bps / 10_000`
-pub fn calculate_missed_execution_penalty(
-    env: &Env,
-    keeper: &Address,
-    missed_windows: u32,
-) -> i128 {
+pub fn calculate_missed_penalty(env: &Env, keeper: &Address, missed_windows: u32) -> i128 {
     if missed_windows == 0 {
         return 0;
     }
@@ -1115,7 +1112,7 @@ pub fn slash_missed_execution(
         panic_with_error!(env, Error::KeeperBondInsufficient);
     }
 
-    let penalty = calculate_missed_execution_penalty(env, keeper, missed_windows);
+    let penalty = calculate_missed_penalty(env, keeper, missed_windows);
     let config = load_slashing_config(env);
 
     let split = crate::escrow_pool::distribute_slashed_stake(
@@ -1204,7 +1201,10 @@ pub fn submit_double_execution_proof(
     // Compute unique proof digest for replay protection (order-independent over the two hashes)
     let mut proof_preimage = Bytes::new(env);
     proof_preimage.append(&Bytes::from_slice(env, &proof.task_id.to_be_bytes()));
-    proof_preimage.append(&Bytes::from_slice(env, &proof.execution_window.to_be_bytes()));
+    proof_preimage.append(&Bytes::from_slice(
+        env,
+        &proof.execution_window.to_be_bytes(),
+    ));
     if proof.payload_hash_a.to_array() < proof.payload_hash_b.to_array() {
         proof_preimage.append(&Bytes::from_slice(env, &proof.payload_hash_a.to_array()));
         proof_preimage.append(&Bytes::from_slice(env, &proof.payload_hash_b.to_array()));
@@ -1227,8 +1227,18 @@ pub fn submit_double_execution_proof(
     }
 
     // Cryptographically verify both conflicting Ed25519 signatures against the keeper's registered key
-    let msg_a = build_double_exec_message(env, proof.task_id, proof.execution_window, &proof.payload_hash_a);
-    let msg_b = build_double_exec_message(env, proof.task_id, proof.execution_window, &proof.payload_hash_b);
+    let msg_a = build_double_exec_message(
+        env,
+        proof.task_id,
+        proof.execution_window,
+        &proof.payload_hash_a,
+    );
+    let msg_b = build_double_exec_message(
+        env,
+        proof.task_id,
+        proof.execution_window,
+        &proof.payload_hash_b,
+    );
     env.crypto()
         .ed25519_verify(&account.public_key, &msg_a, &proof.signature_a);
     env.crypto()
@@ -1991,8 +2001,8 @@ mod tests {
 
     #[test]
     fn test_slashing_engine_bond_and_missed_execution() {
-        use soroban_sdk::testutils::{Address as _, Ledger};
         use crate::{SoroTaskContract, SoroTaskContractClient};
+        use soroban_sdk::testutils::{Address as _, Ledger};
 
         let env = Env::default();
         env.mock_all_auths();
@@ -2012,7 +2022,7 @@ mod tests {
         assert_eq!(client.get_total_active_keeper_bonds(), 1_000);
 
         // Automated missed execution penalty: 5% base = 50 for 1 window
-        let penalty = client.calculate_missed_execution_penalty(&keeper, &1);
+        let penalty = client.calculate_missed_penalty(&keeper, &1);
         assert_eq!(penalty, 50);
 
         // Advance past priority window end (1_000) and slash
@@ -2028,9 +2038,9 @@ mod tests {
 
     #[test]
     fn test_double_execution_ed25519_proof_slashing() {
+        use crate::{SoroTaskContract, SoroTaskContractClient};
         use ed25519_dalek::{Signer, SigningKey};
         use soroban_sdk::testutils::Address as _;
-        use crate::{SoroTaskContract, SoroTaskContractClient};
 
         let env = Env::default();
         env.mock_all_auths();
@@ -2087,5 +2097,4 @@ mod tests {
         assert_eq!(client.get_total_active_keeper_bonds(), 0);
         assert_eq!(client.get_total_slashed_burned(), 1_000);
     }
-}
 }

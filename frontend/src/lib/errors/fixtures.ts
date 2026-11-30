@@ -34,7 +34,7 @@ export const RAW_ERROR_FIXTURES: Record<ContractErrorCategory, unknown> = {
 
   SIMULATION_FAILED: Object.assign(
     new Error(
-      "Simulation failed: HostError: Error(Contract, #2): missing required parameter 'amount'",
+      "Simulation failed: missing required parameter 'amount'",
     ),
     { status: "FAILED_SIMULATION" },
   ),

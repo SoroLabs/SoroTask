@@ -21,7 +21,7 @@ describe('token amount precision', () => {
   it('round-trips the maximum u128 amount without Number conversion', () => {
     const maximum = formatUnits(MAX_U128, 18);
     expect(parseUnits(maximum, 18)).toBe(MAX_U128);
-    expect(() => parseUnits(`${maximum}0`, 18)).toThrow(/maximum u128/);
+    expect(() => parseUnits(`1${maximum}`, 18)).toThrow(/maximum u128/);
   });
 
   it('converts Stellar stroops exactly and exposes explicit division rounding', () => {

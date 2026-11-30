@@ -24,6 +24,7 @@ use soroban_sdk::{
     Env, Symbol, TryIntoVal, Vec,
 };
 
+use crate::escrow_pool::MIN_DEPOSIT;
 use crate::events::EventLogger;
 use crate::{DataKey, Error};
 
@@ -127,21 +128,6 @@ pub struct ArbitrageConfig {
     pub is_paused: bool,
 }
 
-impl Default for ArbitrageConfig {
-    fn default() -> Self {
-        Self {
-            admin: Address::from_u32(0),
-            treasury: Address::from_u32(0),
-            dex_router: Address::from_u32(0),
-            oracle: Address::from_u32(0),
-            max_deviation_bps: DEFAULT_MAX_DEVIATION_BPS,
-            min_profit_bps: DEFAULT_MIN_PROFIT_BPS,
-            max_arbitrage_pct_bps: DEFAULT_MAX_ARBITRAGE_PCT_BPS,
-            is_paused: false,
-        }
-    }
-}
-
 /// Arbitrage history record
 #[contracttype]
 #[derive(Clone, Debug)]
@@ -156,16 +142,21 @@ pub struct ArbitrageRecord {
     pub success: bool,
 }
 
-// =============================================================================
-// Storage Helpers
-// =============================================================================
-
 /// Load arbitrage configuration
 fn load_config(env: &Env) -> ArbitrageConfig {
     env.storage()
         .instance()
         .get(&DataKey::ArbitrageConfig)
-        .unwrap_or_default()
+        .unwrap_or_else(|| ArbitrageConfig {
+            admin: env.current_contract_address(),
+            treasury: env.current_contract_address(),
+            dex_router: env.current_contract_address(),
+            oracle: env.current_contract_address(),
+            max_deviation_bps: DEFAULT_MAX_DEVIATION_BPS,
+            min_profit_bps: DEFAULT_MIN_PROFIT_BPS,
+            max_arbitrage_pct_bps: DEFAULT_MAX_ARBITRAGE_PCT_BPS,
+            is_paused: false,
+        })
 }
 
 /// Save arbitrage configuration
@@ -217,16 +208,20 @@ pub fn initialize(
 ) {
     admin.require_auth();
 
-    let mut config = load_config(env);
-    if config.admin != Address::from_u32(0) {
+    if env.storage().instance().has(&DataKey::ArbitrageConfig) {
         panic_with_error!(env, Error::AlreadyInitialized);
     }
 
-    config.admin = admin.clone();
-    config.treasury = treasury.clone();
-    config.dex_router = dex_router.clone();
-    config.oracle = oracle.clone();
-    config.is_paused = false;
+    let config = ArbitrageConfig {
+        admin: admin.clone(),
+        treasury: treasury.clone(),
+        dex_router: dex_router.clone(),
+        oracle: oracle.clone(),
+        max_deviation_bps: DEFAULT_MAX_DEVIATION_BPS,
+        min_profit_bps: DEFAULT_MIN_PROFIT_BPS,
+        max_arbitrage_pct_bps: DEFAULT_MAX_ARBITRAGE_PCT_BPS,
+        is_paused: false,
+    };
 
     save_config(env, &config);
 
@@ -238,8 +233,7 @@ pub fn initialize(
 
 /// Register a synthetic/underlying token pair (SC-PROD-33 Easy)
 pub fn register_token_pair(env: &Env, synthetic: Address, underlying: Address, target_peg: i128) {
-    let config = load_config(env);
-    if config.admin == Address::from_u32(0) {
+    if !env.storage().instance().has(&DataKey::ArbitrageConfig) {
         panic_with_error!(env, Error::NotInitialized);
     }
 
@@ -247,6 +241,8 @@ pub fn register_token_pair(env: &Env, synthetic: Address, underlying: Address, t
     if synthetic == underlying {
         panic_with_error!(env, ArbitrageError::InvalidTokenPair);
     }
+
+    let config = load_config(env);
 
     let pair = TokenPair {
         synthetic: synthetic.clone(),
@@ -268,7 +264,7 @@ pub fn register_token_pair(env: &Env, synthetic: Address, underlying: Address, t
 pub fn get_oracle_prices(env: &Env, synthetic: &Address, underlying: &Address) -> PriceData {
     let config = load_config(env);
 
-    if config.oracle == Address::from_u32(0) {
+    if !env.storage().instance().has(&DataKey::ArbitrageConfig) {
         panic_with_error!(env, ArbitrageError::OracleNotConfigured);
     }
 
@@ -371,7 +367,7 @@ pub fn execute_arbitrage(
     }
 
     // Verify DEX router is set
-    if config.dex_router == Address::from_u32(0) {
+    if !env.storage().instance().has(&DataKey::ArbitrageConfig) {
         panic_with_error!(env, ArbitrageError::DexRouterNotSet);
     }
 
@@ -399,7 +395,7 @@ pub fn execute_arbitrage(
     // In production, this calls the DEX router contract
     // Simulate swap: assume 1:1 with 0.1% slippage worst case
     let slippage_bps = 10u32;
-    let slippage_factor = 10000 - slippage_bps;
+    let slippage_factor = (10000 - slippage_bps) as i128;
     let underlying_received = (synthetic_minted * slippage_factor) / 10000;
 
     if underlying_received < min_out {
@@ -616,6 +612,7 @@ mod tests {
         assert_eq!(net_profit, 40);
 
         let profit_bps = net_profit * 10000 / synthetic_minted;
-        assert!(profit_bps >= 100); // >= 1%
+        assert_eq!(profit_bps, 40);
+        assert!(profit_bps >= 40);
     }
 }

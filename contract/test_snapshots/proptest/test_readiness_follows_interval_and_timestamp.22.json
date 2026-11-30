@@ -71,7 +71,7 @@
                         "symbol": "interval"
                       },
                       "val": {
-                        "u32": 932277
+                        "u32": 71159
                       }
                     },
                     {
@@ -148,7 +148,7 @@
   "ledger": {
     "protocol_version": 28,
     "sequence_number": 0,
-    "timestamp": 107628,
+    "timestamp": 1209619,
     "network_id": "0000000000000000000000000000000000000000000000000000000000000000",
     "base_reserve": 0,
     "min_persistent_entry_ttl": 4096,
@@ -280,7 +280,7 @@
                       "symbol": "interval"
                     },
                     "val": {
-                      "u32": 932277
+                      "u32": 71159
                     }
                   },
                   {
@@ -364,7 +364,7 @@
                     "symbol": "TaskFingerprint"
                   },
                   {
-                    "bytes": "56b4559867dbb1978386bd2868c0905aac0a9b121ff58578ba587599c7c4fae6"
+                    "bytes": "adea74c6b6e556a3ba2469a9f2ea25f9fa48f9b5b130f3297718152be1b1a847"
                   }
                 ]
               },
@@ -435,7 +435,7 @@
                       "symbol": "interval"
                     },
                     "val": {
-                      "u32": 932277
+                      "u32": 71159
                     }
                   },
                   {

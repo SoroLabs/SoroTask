@@ -47,7 +47,11 @@ workerScope.onmessage = async (event: MessageEvent<ZkProverWorkerRequest>) => {
     }
     await Promise.all(
       Object.entries(request.artifacts).map(async ([name, url]) => {
-        const response = await fetchArtifact(url);
+        const response = await fetch(url, {
+          method: "HEAD",
+          credentials: "omit",
+          cache: "force-cache",
+        });
         if (!response.ok) {
           throw new Error(
             `Circuit ${name} is unavailable (${response.status}). Install the generated ${request.circuitId} circuit artifacts under public/zk-proofs.`,
@@ -55,7 +59,10 @@ workerScope.onmessage = async (event: MessageEvent<ZkProverWorkerRequest>) => {
         }
       }),
     );
-    const verificationKeyResponse = await fetchArtifact(request.artifacts.verificationKey);
+    const verificationKeyResponse = await fetch(request.artifacts.verificationKey, {
+      credentials: "omit",
+      cache: "force-cache",
+    });
     if (!verificationKeyResponse.ok) {
       throw new Error(
         `Circuit verification key is unavailable (${verificationKeyResponse.status}). Install the generated ${request.circuitId} circuit artifacts under public/zk-proofs.`,

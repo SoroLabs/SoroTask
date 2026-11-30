@@ -327,10 +327,10 @@ export default function KeeperGlobe({ nodes = [], events = [], width = 640, heig
         const bright = Math.sin(t * Math.PI);
         const r = 56 + bright * 180;
         const g = 200 + bright * 55;
-        const b = 255;
+        const blue = 255;
         const grad = ctx.createRadialGradient(x, y, 0, x, y, size * 1.8);
-        grad.addColorStop(0, `rgba(${r|0},${g|0},${b|0},${bright * 0.95})`);
-        grad.addColorStop(1, `rgba(${r|0},${g|0},${b|0},0.0)`);
+        grad.addColorStop(0, `rgba(${r|0},${g|0},${blue|0},${bright * 0.95})`);
+        grad.addColorStop(1, `rgba(${r|0},${g|0},${blue|0},0.0)`);
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(x, y, size * 1.8, 0, Math.PI * 2);

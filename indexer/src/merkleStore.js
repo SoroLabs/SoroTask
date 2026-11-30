@@ -117,11 +117,12 @@ async function buildMerkleProofResponse(deps, ledger, eventId) {
   if (eventId === undefined || eventId === null || eventId === "") {
     // Full tree response — use legacy build for leaf listing
     const tree = buildEventTree(events);
+    const root = stored ? stored.root : ((await incrementalTree.getRoot()) || tree.root);
     return {
       status: 200,
       body: {
         ledger_sequence: ledger,
-        root: tree.root,
+        root,
         storedRoot: stored ? stored.root : null,
         leafCount: events.length,
         leaves: events.map((event) => ({ id: event.id, leaf: hashEvent(event) })),

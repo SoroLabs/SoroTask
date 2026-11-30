@@ -144,10 +144,7 @@ pub fn quadratic_cost(tokens: u128) -> u64 {
 /// decide whether to apply the state change, requeue, or fail.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum ExecutionOutcome {
-    Apply {
-        key: ParameterKey,
-        new_value: u64,
-    },
+    Apply { key: ParameterKey, new_value: u64 },
     Rejected,
 }
 
@@ -171,7 +168,7 @@ pub fn try_execute_parameter_proposal(
     if current_ledger < proposal.voting_end_ledger {
         return Err(VotingError::VotingOpen);
     }
-    if current_ledger < proposal.voting_end_ledger + proposal.timelock_ledgers {
+    if current_ledger <= proposal.voting_end_ledger + proposal.timelock_ledgers {
         return Err(VotingError::TimelockNotElapsed);
     }
 
@@ -230,9 +227,15 @@ pub fn apply_vote(
         .checked_add(votes)
         .ok_or(VotingError::Overflow)?;
     if support {
-        tally.for_votes = tally.for_votes.checked_add(votes).ok_or(VotingError::Overflow)?;
+        tally.for_votes = tally
+            .for_votes
+            .checked_add(votes)
+            .ok_or(VotingError::Overflow)?;
     } else {
-        tally.against_votes = tally.against_votes.checked_add(votes).ok_or(VotingError::Overflow)?;
+        tally.against_votes = tally
+            .against_votes
+            .checked_add(votes)
+            .ok_or(VotingError::Overflow)?;
     }
     Ok(())
 }

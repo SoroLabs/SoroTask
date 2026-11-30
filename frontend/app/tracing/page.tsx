@@ -114,13 +114,13 @@ function decodeExecutionTrace(value: unknown, taskId: string): ExecutionTrace | 
 
     const rawStepId = stepRecord.step;
     const stepName = enumName(rawStepId);
-    const step =
+    const stepId =
       typeof rawStepId === "number"
         ? rawStepId
         : stepName
           ? STEP_NAMES[stepName]
           : undefined;
-    if (typeof step !== "number" || !VALID_STEP_IDS.has(step)) {
+    if (typeof stepId !== "number" || !VALID_STEP_IDS.has(stepId)) {
       throw new Error("The trace contains an unknown execution step.");
     }
 
@@ -143,7 +143,7 @@ function decodeExecutionTrace(value: unknown, taskId: string): ExecutionTrace | 
     }
 
     const step: ExecutionTrace["steps"][number] = {
-      step: step as ExecutionStepType,
+      step: stepId as ExecutionStepType,
       result: resultName,
       detail,
     };

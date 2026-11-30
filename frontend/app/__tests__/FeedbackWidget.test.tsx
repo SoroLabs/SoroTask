@@ -36,7 +36,7 @@ describe("FeedbackWidget & Telemetry", () => {
       </WalletProvider>
     );
 
-    const btn = screen.getByRole("button", { name: /Report Bug \/ Feedback/i });
+    const btn = screen.getByRole("button", { name: /Report Bug (or|\/) Feedback/i });
     expect(btn).toBeInTheDocument();
 
     fireEvent.click(btn);

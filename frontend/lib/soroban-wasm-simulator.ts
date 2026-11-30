@@ -11,8 +11,8 @@ import {
   Account,
   Contract,
   xdr,
-} from '@stellar/stellar-sdk/base';
-import * as rpc from '@stellar/stellar-sdk/rpc';
+  rpc,
+} from '@stellar/stellar-sdk';
 
 export interface SimulationResult {
   success: boolean;

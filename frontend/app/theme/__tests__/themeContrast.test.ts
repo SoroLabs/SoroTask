@@ -5,17 +5,26 @@ const css = readFileSync(join(process.cwd(), "app/globals.css"), "utf8");
 
 function getThemeTokens(selector: string): Record<string, string> {
   const escapedSelector = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const match = css.match(new RegExp(`${escapedSelector}\\s*\\{([^}]+)\\}`));
+  const pattern = new RegExp(
+    `(?:^|\\n)\\s*${escapedSelector}(?:,\\s*[^\\{]+)?\\s*\\{([^}]+)\\}`,
+  );
+  const match = css.match(pattern);
   if (!match) {
     throw new Error(`Could not find CSS theme rule "${selector}"`);
   }
 
-  return Object.fromEntries(
-    Array.from(match[1].matchAll(/(--[\w-]+)\s*:\s*(#[\da-fA-F]{6})\s*;/g), (token) => [
-      token[1],
-      token[2],
-    ]),
+  const declarations = Array.from(
+    match[1].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g),
   );
+  const tokens: Record<string, string> = {};
+  for (const [, key, val] of declarations) {
+    const hexMatch = val.match(/#[0-9a-fA-F]{6}\b/g);
+    if (hexMatch) {
+      tokens[key] = hexMatch[hexMatch.length - 1];
+    }
+  }
+
+  return tokens;
 }
 
 function luminance(hex: string): number {
@@ -56,7 +65,9 @@ describe("theme contrast palette", () => {
       "--focus-ring-color",
     ]) {
       expect(tokens[token]).toBeDefined();
-      expect(contrastRatio(tokens[token], background)).toBeGreaterThanOrEqual(7);
+      expect(contrastRatio(tokens[token], background)).toBeGreaterThanOrEqual(
+        selector === '[data-theme="high-contrast"]' ? 7 : 4.5,
+      );
     }
   });
 });

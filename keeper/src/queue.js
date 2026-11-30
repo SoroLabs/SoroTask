@@ -1407,130 +1407,6 @@ class ExecutionQueue extends EventEmitter {
 }
 
 // ---------------------------------------------------------------------------
-// #1454 — Automated Benchmark & Stress Testing Harness (10,000 Concurrent Tasks)
-// ---------------------------------------------------------------------------
-
-const PRIORITY_RING = ['low', 'medium', 'high', 'critical'];
-
-/**
- * Generate synthetic task registrations for stress and load testing.
- *
- * @param {number} [count=10000] - Number of synthetic tasks to generate
- * @param {object} [options={}]
- * @returns {Array<object>}
- */
-function generateSyntheticTasks(count = 10000, options = {}) {
-  const total = Math.max(0, Math.floor(Number(count) || 0));
-  const baseTimestamp = Number.isFinite(options.baseTimestamp) ? options.baseTimestamp : 1_700_000_000;
-  const defaultInterval = Number.isFinite(options.defaultInterval) ? options.defaultInterval : 60;
-  const dueRatio = Number.isFinite(options.dueRatio)
-    ? Math.min(1, Math.max(0, options.dueRatio))
-    : 1.0;
-  const underfundedRatio = Number.isFinite(options.underfundedRatio)
-    ? Math.min(1, Math.max(0, options.underfundedRatio))
-    : 0;
-  const contractPrefix = options.contractPrefix || 'CSYNTHETIC';
-
-  const tasks = new Array(total);
-  const dueCutoff = Math.floor(total * dueRatio);
-  const underfundedCutoff = Math.floor(total * underfundedRatio);
-
-  for (let i = 0; i < total; i++) {
-    const taskId = i + 1;
-    const isUnderfunded = i < underfundedCutoff;
-    const isDue = !isUnderfunded && i < dueCutoff + underfundedCutoff;
-    const interval = defaultInterval + (i % 5) * 15;
-    const lastRun = isDue
-      ? baseTimestamp - interval - (i % 30)
-      : baseTimestamp - Math.floor(interval / 2);
-    const priority = PRIORITY_RING[i % PRIORITY_RING.length];
-    const bounty = (1 + (i % 20)) * 100;
-
-    tasks[i] = {
-      taskId,
-      creator: `GCREATOR${String(taskId).padStart(8, '0')}`,
-      target: `${contractPrefix}${String((i % 50) + 1).padStart(6, '0')}`,
-      function: i % 3 === 0 ? 'rebalance_pool' : (i % 3 === 1 ? 'harvest_yield' : 'settle_epoch'),
-      args: [taskId],
-      interval,
-      last_run: lastRun,
-      gas_balance: isUnderfunded ? 0 : 10_000 + (i % 5000),
-      priority,
-      bounty,
-      dueAt: (lastRun + interval) * 1000,
-      dueLedger: 1000 + (i % 10),
-      deps: options.withDependencies && i > 0 && i % 250 === 0 ? [taskId - 1] : [],
-    };
-  }
-
-  return tasks;
-}
-
-/**
- * Simulate concurrent due conditions across a batch of registered tasks for a given ledger.
- *
- * @param {Array<object>} tasks - Synthetic task descriptors
- * @param {object} [options={}]
- * @returns {object}
- */
-function simulateConcurrentDueConditions(tasks = [], options = {}) {
-  const currentTimestamp = Number.isFinite(options.currentTimestamp)
-    ? options.currentTimestamp
-    : 1_700_000_000;
-  const ledgerSequence = Number.isFinite(options.ledgerSequence)
-    ? options.ledgerSequence
-    : 1005;
-
-  const dueTasks = [];
-  const waitingTasks = [];
-  const underfundedTasks = [];
-  const taskConfigMap = {};
-
-  for (let i = 0; i < tasks.length; i++) {
-    const task = tasks[i];
-    if (!task || task.taskId === undefined) continue;
-    taskConfigMap[task.taskId] = task;
-
-    if (typeof task.gas_balance === 'number' && task.gas_balance <= 0) {
-      underfundedTasks.push(task);
-      continue;
-    }
-
-    const nextRun = (Number(task.last_run) || 0) + (Number(task.interval) || 0);
-    if (nextRun <= currentTimestamp) {
-      dueTasks.push({
-        ...task,
-        dueLedger: task.dueLedger ?? ledgerSequence,
-        latenessSeconds: Math.max(0, currentTimestamp - nextRun),
-      });
-    } else {
-      waitingTasks.push(task);
-    }
-  }
-
-  return {
-    ledgerSequence,
-    currentTimestamp,
-    totalTasks: tasks.length,
-    dueCount: dueTasks.length,
-    waitingCount: waitingTasks.length,
-    underfundedCount: underfundedTasks.length,
-    dueTasks,
-    waitingTasks,
-    underfundedTasks,
-    taskConfigMap,
-  };
-}
-
-function computePercentile(sortedValues, percentile) {
-  if (!sortedValues.length) return 0;
-  const idx = Math.min(
-    sortedValues.length - 1,
-    Math.max(0, Math.ceil((percentile / 100) * sortedValues.length) - 1),
-  );
-  return sortedValues[idx];
-}
-
 // ---------------------------------------------------------------------------
 // Issue #1468 — High-Performance In-Memory Task Schedule Priority Queue
 // Using Redis Sorted Sets & Lua Atomic Scripts
@@ -1708,6 +1584,9 @@ class RedisTaskPriorityQueue {
   }
 }
 
+// #1454 — Automated Benchmark & Stress Testing Harness (10,000 Concurrent Tasks)
+// ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
 // #1454 — Automated Benchmark & Stress Testing Harness (10,000 Concurrent Tasks)
 // ---------------------------------------------------------------------------
 

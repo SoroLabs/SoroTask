@@ -1,8 +1,9 @@
 'use strict';
 
-const { CircuitBreaker } = require('./circuitBreaker');
+const { CircuitBreaker, State } = require('./circuitBreaker');
 const { createLogger } = require('./logger');
 const { RPCBenchmarkDaemon, EndpointState } = require('./rpcBenchmark');
+const { RPCPoolManager } = require('./rpcPoolManager');
 
 const WRAPPED_METHODS = [
   'getNetwork',
@@ -98,7 +99,7 @@ function isFailoverError(error) {
   }
 
   const code = String(error.code || (error.cause && error.cause.code) || '').toUpperCase();
-  if (code && FAILOVER_ERROR_CODES.has(code)) {
+  if (code && (FAILOVER_ERROR_CODES.has(code) || code === '-32603' || code === '-32000' || code === '-32001')) {
     return true;
   }
 
@@ -119,7 +120,8 @@ function isFailoverError(error) {
     message.includes('timeout') ||
     message.includes('econnrefused') ||
     message.includes('econnreset') ||
-    message.includes('circuit breaker')
+    message.includes('circuit breaker') ||
+    message.includes('rpc error')
   ) {
     return true;
   }
@@ -219,6 +221,8 @@ class RPCWrapper {
     this.benchmarkDaemon = null;
     this._ownsBenchmarkDaemon = false;
     this.server = null;
+    this.pool = null;
+    this.isMultiNodePool = false;
 
     this._initializeBackend(serverOrEndpoints, options);
     this._installWrappedMethods();
@@ -227,58 +231,94 @@ class RPCWrapper {
   _initializeBackend(serverOrEndpoints, options) {
     const endpointInputs = this._resolveEndpointInputs(serverOrEndpoints, options);
 
-    if (options.benchmarkDaemon) {
-      this.benchmarkDaemon = options.benchmarkDaemon;
-      this._ownsBenchmarkDaemon = false;
-    } else if (endpointInputs.length > 0) {
-      this.benchmarkDaemon = new RPCBenchmarkDaemon(endpointInputs, {
-        ...(options.benchmarkOptions || {}),
-        probeIntervalMs: options.probeIntervalMs ?? options.benchmarkOptions?.probeIntervalMs,
-        probeTimeoutMs: options.probeTimeoutMs ?? options.benchmarkOptions?.probeTimeoutMs,
-        maxLatencyMs: options.maxLatencyMs ?? options.benchmarkOptions?.maxLatencyMs,
-        maxLedgerLag: options.maxLedgerLag ?? options.benchmarkOptions?.maxLedgerLag,
-        maxErrorRate: options.maxErrorRate ?? options.benchmarkOptions?.maxErrorRate,
-        consecutiveFailureThreshold:
-          options.consecutiveFailureThreshold ?? options.benchmarkOptions?.consecutiveFailureThreshold,
-        consecutiveSlowThreshold:
-          options.consecutiveSlowThreshold ?? options.benchmarkOptions?.consecutiveSlowThreshold,
-        quarantineDurationMs: options.quarantineDurationMs ?? options.benchmarkOptions?.quarantineDurationMs,
-        recoverySuccessThreshold:
-          options.recoverySuccessThreshold ?? options.benchmarkOptions?.recoverySuccessThreshold,
-        steeringStrategy: options.steeringStrategy ?? options.benchmarkOptions?.steeringStrategy,
-        latencyWeightExponent:
-          options.latencyWeightExponent ?? options.benchmarkOptions?.latencyWeightExponent,
-        serverFactory: options.serverFactory ?? options.benchmarkOptions?.serverFactory,
-        endpointRegistry:
-          serverOrEndpoints && !Array.isArray(serverOrEndpoints) ? serverOrEndpoints.endpointRegistry : null,
-        loadBalancer:
-          serverOrEndpoints && !Array.isArray(serverOrEndpoints) ? serverOrEndpoints.loadBalancer : null,
-        metrics: this.metrics,
-        logger: this.logger,
-      });
-      this._ownsBenchmarkDaemon = true;
+    const wantsBenchmark = Boolean(
+      options.benchmarkDaemon ||
+      options.probeIntervalMs !== undefined ||
+      options.enableBenchmark ||
+      options.autoStartBenchmark !== undefined ||
+      options.steeringStrategy !== undefined ||
+      options.consecutiveFailureThreshold !== undefined ||
+      options.benchmarkOptions
+    );
+
+    if (wantsBenchmark) {
+      if (options.benchmarkDaemon) {
+        this.benchmarkDaemon = options.benchmarkDaemon;
+        this._ownsBenchmarkDaemon = false;
+      } else if (endpointInputs.length > 0) {
+        this.benchmarkDaemon = new RPCBenchmarkDaemon(endpointInputs, {
+          ...(options.benchmarkOptions || {}),
+          probeIntervalMs: options.probeIntervalMs ?? options.benchmarkOptions?.probeIntervalMs,
+          probeTimeoutMs: options.probeTimeoutMs ?? options.benchmarkOptions?.probeTimeoutMs,
+          maxLatencyMs: options.maxLatencyMs ?? options.benchmarkOptions?.maxLatencyMs,
+          maxLedgerLag: options.maxLedgerLag ?? options.benchmarkOptions?.maxLedgerLag,
+          maxErrorRate: options.maxErrorRate ?? options.benchmarkOptions?.maxErrorRate,
+          consecutiveFailureThreshold:
+            options.consecutiveFailureThreshold ?? options.benchmarkOptions?.consecutiveFailureThreshold,
+          consecutiveSlowThreshold:
+            options.consecutiveSlowThreshold ?? options.benchmarkOptions?.consecutiveSlowThreshold,
+          quarantineDurationMs: options.quarantineDurationMs ?? options.benchmarkOptions?.quarantineDurationMs,
+          recoverySuccessThreshold:
+            options.recoverySuccessThreshold ?? options.benchmarkOptions?.recoverySuccessThreshold,
+          steeringStrategy: options.steeringStrategy ?? options.benchmarkOptions?.steeringStrategy,
+          latencyWeightExponent:
+            options.latencyWeightExponent ?? options.benchmarkOptions?.latencyWeightExponent,
+          serverFactory: options.serverFactory ?? options.benchmarkOptions?.serverFactory,
+          endpointRegistry:
+            serverOrEndpoints && !Array.isArray(serverOrEndpoints) ? serverOrEndpoints.endpointRegistry : null,
+          loadBalancer:
+            serverOrEndpoints && !Array.isArray(serverOrEndpoints) ? serverOrEndpoints.loadBalancer : null,
+          metrics: this.metrics,
+          logger: this.logger,
+        });
+        this._ownsBenchmarkDaemon = true;
+      }
+
+      if (Array.isArray(serverOrEndpoints)) {
+        const first = this.benchmarkDaemon && this.benchmarkDaemon.selectEndpoint();
+        this.server = (first && first.server) || {};
+      } else if (serverOrEndpoints && typeof serverOrEndpoints === 'object') {
+        this.server = serverOrEndpoints;
+      } else {
+        const first = this.benchmarkDaemon && this.benchmarkDaemon.selectEndpoint();
+        this.server = (first && first.server) || {};
+      }
+
+      if (this.benchmarkDaemon) {
+        this._ensureEndpointBreakers();
+        const shouldStart = options.autoStartBenchmark !== undefined
+          ? Boolean(options.autoStartBenchmark)
+          : this._ownsBenchmarkDaemon;
+        if (shouldStart && !this.benchmarkDaemon.isRunning) {
+          this.benchmarkDaemon.start({
+            runImmediately: options.runInitialBenchmark !== false,
+          });
+        }
+      }
     }
 
     if (Array.isArray(serverOrEndpoints)) {
-      const first = this.benchmarkDaemon && this.benchmarkDaemon.selectEndpoint();
-      this.server = (first && first.server) || {};
+      this.pool = new RPCPoolManager(serverOrEndpoints, {
+        ...options,
+        metrics: this.metrics,
+        logger: this.logger,
+      });
+      this.isMultiNodePool = true;
+      if (!this.server || Object.keys(this.server).length === 0) {
+        this.server = this.pool.nodes[0] ? this.pool.nodes[0].server : {};
+      }
+      if (this.pool.nodes[0]) {
+        this.breaker = this.pool.nodes[0].breaker;
+      }
     } else if (serverOrEndpoints && typeof serverOrEndpoints === 'object') {
       this.server = serverOrEndpoints;
-    } else {
-      const first = this.benchmarkDaemon && this.benchmarkDaemon.selectEndpoint();
-      this.server = (first && first.server) || {};
-    }
-
-    if (this.benchmarkDaemon) {
-      this._ensureEndpointBreakers();
-      const shouldStart = options.autoStartBenchmark !== undefined
-        ? Boolean(options.autoStartBenchmark)
-        : this._ownsBenchmarkDaemon;
-      if (shouldStart && !this.benchmarkDaemon.isRunning) {
-        this.benchmarkDaemon.start({
-          runImmediately: options.runInitialBenchmark !== false,
-        });
-      }
+      this.pool = new RPCPoolManager([{ id: 'primary', server: serverOrEndpoints }], {
+        ...options,
+        metrics: this.metrics,
+        logger: this.logger,
+      });
+      this.isMultiNodePool = false;
+      this.breaker = this.pool.nodes[0] ? this.pool.nodes[0].breaker : this.breaker;
     }
   }
 
@@ -362,6 +402,13 @@ class RPCWrapper {
     if (this.benchmarkDaemon) {
       WRAPPED_METHODS.forEach((method) => {
         this[method] = (...args) => this._executeSteered(method, args);
+      });
+      return;
+    }
+
+    if (this.isMultiNodePool && this.pool) {
+      WRAPPED_METHODS.forEach((method) => {
+        this[method] = (...args) => this.pool.execute(method, args);
       });
       return;
     }
@@ -456,7 +503,7 @@ class RPCWrapper {
             error: err,
           });
 
-          if (!this.failoverOnError) {
+          if (!this.failoverOnError || !isFailoverError(err)) {
             throw err;
           }
 
@@ -524,7 +571,7 @@ class RPCWrapper {
    * Get the current circuit breaker state.
    */
   getCircuitState() {
-    if (this.isMultiNodePool && this.pool.nodes.length > 0) {
+    if (this.isMultiNodePool && this.pool && this.pool.nodes.length > 0) {
       const anyClosed = this.pool.nodes.some((n) => n.breaker.getState() === State.CLOSED);
       if (anyClosed) return State.CLOSED;
       const anyHalfOpen = this.pool.nodes.some((n) => n.breaker.getState() === State.HALF_OPEN);
@@ -532,6 +579,50 @@ class RPCWrapper {
       return State.OPEN;
     }
     return this.breaker.getState();
+  }
+
+  /**
+   * Get real-time multi-RPC pool status (health scores, latencies, ledger heights, failovers).
+   */
+  getPoolStatus() {
+    if (this.pool) {
+      return this.pool.getPoolStatus();
+    }
+    if (this.benchmarkDaemon) {
+      return this.benchmarkDaemon.getHealthSummary();
+    }
+    return null;
+  }
+
+  /**
+   * Hot-reload RPC endpoints in the pool without dropping in-flight work.
+   */
+  updateEndpoints(endpoints) {
+    if (this.pool) {
+      this.pool.replaceEndpoints(endpoints);
+      this.isMultiNodePool = this.pool.nodes.length > 1;
+      if (this.pool.nodes[0]) {
+        this.server = this.pool.nodes[0].server;
+        this.breaker = this.pool.nodes[0].breaker;
+      }
+    }
+    if (this.benchmarkDaemon) {
+      const inputs = this._resolveEndpointInputs(endpoints, this.options);
+      inputs.forEach((input) => this.benchmarkDaemon.registerEndpoint(input));
+    }
+  }
+
+  /**
+   * Benchmark all nodes in the pool immediately.
+   */
+  benchmarkAllNodes() {
+    if (this.pool) {
+      return this.pool.benchmarkAllNodes();
+    }
+    if (this.benchmarkDaemon) {
+      return this.benchmarkDaemon.runBenchmarkCycle();
+    }
+    return Promise.resolve([]);
   }
 
   /**

@@ -1,10 +1,12 @@
 import {
   ALL_CONTRACT_ERROR_CATEGORIES,
   decodeContractDiagnostic,
+  decodeSorobanContractError,
   isContractErrorCategory,
   mapContractError,
   CONTRACT_ERROR_DEFINITIONS,
 } from "../contractErrors";
+import { RAW_ERROR_FIXTURES } from "../fixtures";
 
 describe("mapContractError", () => {
   it.each(ALL_CONTRACT_ERROR_CATEGORIES)(

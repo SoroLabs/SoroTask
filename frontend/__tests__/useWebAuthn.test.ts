@@ -75,6 +75,7 @@ describe('useWebAuthn hook', () => {
       id: 'mock_cred_id_xyz',
       address: 'addr123',
       name: 'John Doe',
+      encrypted: true,
     });
     expect(result.current.error).toBeNull();
   });

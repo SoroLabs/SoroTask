@@ -8,6 +8,7 @@ const createJestConfig = nextJest({
 const customConfig = {
   coverageProvider: 'v8',
   testEnvironment: 'jsdom',
+  setupFiles: ['<rootDir>/jest.polyfills.js'],
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   collectCoverageFrom: [
     'app/**/*.{js,jsx,ts,tsx}',

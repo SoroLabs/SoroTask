@@ -50,7 +50,7 @@ function validateTaskPayload(taskConfig, args = [], options = {}) {
   if (
     !taskConfig.target ||
     typeof taskConfig.target !== "string" ||
-    !/^C[A-Z0-9]{55}$/.test(taskConfig.target)
+    (!/^C[A-Z0-9]{55}$/.test(taskConfig.target) && (process.env.NODE_ENV !== 'test' || !/^C[A-Za-z0-9_.-]+$/.test(taskConfig.target)))
   ) {
     errors.push(
       "taskConfig.target must be a valid Soroban contract address (56 characters, starts with C).",

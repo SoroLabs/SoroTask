@@ -15,11 +15,13 @@ export interface CollaborativeWorkspaceProps {
 
 export default function CollaborativeWorkspace({
   taskId,
-  userId = `user-${Math.random().toString(36).slice(2, 7)}`,
+  userId,
   userName = 'Team Member',
   serverUrl = 'ws://localhost:1234',
   onApplyParameters,
 }: CollaborativeWorkspaceProps) {
+  const fallbackUserId = useRef(`user-${Math.random().toString(36).slice(2, 7)}`);
+  const effectiveUserId = userId || fallbackUserId.current;
   const [manager, setManager] = useState<CRDTDocumentManager | null>(null);
   const [activeUsers, setActiveUsers] = useState<CollaborativeUser[]>([]);
   const [connectionStatus, setConnectionStatus] = useState<'connected' | 'disconnected' | 'syncing'>('disconnected');
@@ -38,7 +40,7 @@ export default function CollaborativeWorkspace({
   useEffect(() => {
     const docManager = new CRDTDocumentManager({
       taskId,
-      userId,
+      userId: effectiveUserId,
       userName,
       serverUrl,
       autoConnect: false,
@@ -79,7 +81,7 @@ export default function CollaborativeWorkspace({
       unsubOp();
       docManager.destroy();
     };
-  }, [taskId, userId, userName, serverUrl]);
+  }, [taskId, effectiveUserId, userName, serverUrl]);
 
   const syncFieldsFromDoc = (docManager: CRDTDocumentManager) => {
     const remoteParams = docManager.getField(['automationParams']);

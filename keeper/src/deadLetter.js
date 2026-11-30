@@ -407,7 +407,7 @@ class DeadLetterQueue extends EventEmitter {
     if (this.alertManager?.notify) {
       this.alertManager
         .notify(
-          `dlq_quarantine_${taskId}`,
+          'dlq_quarantine',
           `Task ${taskId} quarantined after ${history.length} consecutive failures (${failureCategory}).`,
           {
             taskId,

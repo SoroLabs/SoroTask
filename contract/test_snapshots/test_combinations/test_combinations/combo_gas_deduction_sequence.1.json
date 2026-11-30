@@ -2279,6 +2279,14 @@
                 },
                 {
                   "key": {
+                    "symbol": "congestion_surcharge"
+                  },
+                  "val": {
+                    "i128": "0"
+                  }
+                },
+                {
+                  "key": {
                     "symbol": "cpu_cost"
                   },
                   "val": {
@@ -2307,6 +2315,14 @@
                   },
                   "val": {
                     "u64": "0"
+                  }
+                },
+                {
+                  "key": {
+                    "symbol": "overbid_penalty"
+                  },
+                  "val": {
+                    "i128": "0"
                   }
                 },
                 {

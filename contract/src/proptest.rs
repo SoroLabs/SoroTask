@@ -16,11 +16,12 @@
 //!   protocol fee updates (including 0 bps), and executions with zero panics or
 //!   invariant violations, alongside live Soroban VM state-machine fuzzing.
 
+extern crate std;
+use std::vec;
+
 use crate::gas_refund::estimate_refund;
 use crate::insurance::premium_for_task_balance;
-use crate::math::{
-    accrue_yield_floor, split_execution_fee, FixedPoint128, MathError, FP_SCALE,
-};
+use crate::math::{accrue_yield_floor, split_execution_fee, FixedPoint128, MathError, FP_SCALE};
 use crate::{
     FlashSwapParams, SoroTaskContract, SoroTaskContractClient, TaskConfig, BRONZE_EFFECTIVE_STAKE,
     GOLD_EFFECTIVE_STAKE, SILVER_EFFECTIVE_STAKE,

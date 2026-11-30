@@ -95,20 +95,6 @@ pub struct PoolConfig {
     pub is_active: bool,
 }
 
-impl Default for PoolConfig {
-    fn default() -> Self {
-        Self {
-            admin: Address::from_u32(0),
-            yield_strategy: None,
-            harvest_function: None,
-            yield_distribution_interval: DEFAULT_YIELD_STRATEGY_DURATION,
-            last_distribution: 0,
-            pending_yield: 0,
-            is_active: true,
-        }
-    }
-}
-
 /// Pool token state - tracks total shares and underlying assets
 #[contracttype]
 #[derive(Clone, Debug)]
@@ -166,7 +152,15 @@ fn load_pool_config(env: &Env) -> PoolConfig {
     env.storage()
         .instance()
         .get(&DataKey::EscrowPoolConfig)
-        .unwrap_or_default()
+        .unwrap_or_else(|| PoolConfig {
+            admin: env.current_contract_address(),
+            yield_strategy: None,
+            harvest_function: None,
+            yield_distribution_interval: DEFAULT_YIELD_STRATEGY_DURATION,
+            last_distribution: 0,
+            pending_yield: 0,
+            is_active: true,
+        })
 }
 
 /// Save pool configuration
@@ -224,7 +218,7 @@ pub fn initialize(env: &Env, admin: &Address, yield_strategy: Address) {
     admin.require_auth();
 
     let mut config = load_pool_config(env);
-    if config.admin != Address::from_u32(0) {
+    if env.storage().instance().has(&DataKey::EscrowPoolConfig) {
         panic_with_error!(env, Error::AlreadyInitialized);
     }
 
@@ -569,7 +563,7 @@ pub fn update_yield_strategy(env: &Env, admin: &Address, strategy: Address) {
         panic_with_error!(env, Error::Unauthorized);
     }
 
-    config.yield_strategy = Some(strategy);
+    config.yield_strategy = Some(strategy.clone());
     save_pool_config(env, &config);
 
     env.events()
@@ -650,9 +644,10 @@ pub fn record_keeper_bond_deposit(env: &Env, amount: i128) {
         return;
     }
     let current = get_total_active_keeper_bonds(env);
-    env.storage()
-        .instance()
-        .set(&DataKey::TotalActiveKeeperBonds, &current.saturating_add(amount));
+    env.storage().instance().set(
+        &DataKey::TotalActiveKeeperBonds,
+        &current.saturating_add(amount),
+    );
 }
 
 /// Records a decrease in total active keeper bonded stakes.
@@ -661,9 +656,10 @@ pub fn record_keeper_bond_release(env: &Env, amount: i128) {
         return;
     }
     let current = get_total_active_keeper_bonds(env);
-    env.storage()
-        .instance()
-        .set(&DataKey::TotalActiveKeeperBonds, &current.saturating_sub(amount));
+    env.storage().instance().set(
+        &DataKey::TotalActiveKeeperBonds,
+        &current.saturating_sub(amount),
+    );
 }
 
 /// Strictly enforces that a keeper's active bonded balance meets the minimum required bond.

@@ -463,7 +463,7 @@ pub fn update_trailing_order(env: &Env, order_id: u64, current_price: i128) -> b
     true
 }
 
-pub fn update_trailing_order_from_oracle(env: &Env, order_id: u64) -> bool {
+pub fn update_trailing_order_oracle(env: &Env, order_id: u64) -> bool {
     let price = crate::SoroTaskContract::get_medianized_oracle_price(env.clone());
     update_trailing_order(env, order_id, price)
 }

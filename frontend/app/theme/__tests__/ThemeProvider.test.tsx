@@ -32,8 +32,13 @@ describe("ThemeProvider", () => {
   beforeEach(() => {
     window.matchMedia = jest.fn().mockReturnValue({
       matches: false,
+      media: "",
+      onchange: null,
+      addListener: jest.fn(),
+      removeListener: jest.fn(),
       addEventListener: jest.fn(),
       removeEventListener: jest.fn(),
+      dispatchEvent: jest.fn(),
     }) as unknown as typeof window.matchMedia;
     localStorage.clear();
     document.documentElement.removeAttribute("data-theme");

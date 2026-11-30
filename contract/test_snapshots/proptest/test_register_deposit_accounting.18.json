@@ -114,7 +114,7 @@
                         "symbol": "interval"
                       },
                       "val": {
-                        "u32": 84776
+                        "u32": 30281
                       }
                     },
                     {
@@ -204,7 +204,7 @@
                   "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAK3IM"
                 },
                 {
-                  "i128": "943456"
+                  "i128": "280686"
                 }
               ]
             }
@@ -223,7 +223,7 @@
                       "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM"
                     },
                     {
-                      "i128": "943456"
+                      "i128": "280686"
                     }
                   ]
                 }
@@ -406,7 +406,7 @@
                       "symbol": "gas_balance"
                     },
                     "val": {
-                      "i128": "943456"
+                      "i128": "280686"
                     }
                   },
                   {
@@ -414,7 +414,7 @@
                       "symbol": "interval"
                     },
                     "val": {
-                      "u32": 84776
+                      "u32": 30281
                     }
                   },
                   {
@@ -504,7 +504,7 @@
               },
               "durability": "persistent",
               "val": {
-                "i128": "943456"
+                "i128": "280686"
               }
             }
           },
@@ -525,7 +525,7 @@
                     "symbol": "TaskFingerprint"
                   },
                   {
-                    "bytes": "38e07bb8d010eff09c2a1e158b4bde93b8b4dd72cc02447a0ff9167576eaa084"
+                    "bytes": "7f3b717598bd5f8c90e643f77401faffa40de06774cf8d7549eac2ac3eb55aca"
                   }
                 ]
               },
@@ -588,7 +588,7 @@
                       "symbol": "gas_balance"
                     },
                     "val": {
-                      "i128": "943456"
+                      "i128": "280686"
                     }
                   },
                   {
@@ -596,7 +596,7 @@
                       "symbol": "interval"
                     },
                     "val": {
-                      "u32": 84776
+                      "u32": 30281
                     }
                   },
                   {
@@ -867,7 +867,7 @@
                         ]
                       },
                       "val": {
-                        "i128": "943456"
+                        "i128": "280686"
                       }
                     }
                   ]
@@ -987,7 +987,7 @@
                       "symbol": "amount"
                     },
                     "val": {
-                      "i128": "943456"
+                      "i128": "280686"
                     }
                   },
                   {
@@ -1039,7 +1039,7 @@
                       "symbol": "amount"
                     },
                     "val": {
-                      "i128": "999999999056544"
+                      "i128": "999999999719314"
                     }
                   },
                   {

@@ -45,6 +45,11 @@ export class ProverEngine {
     });
     this.browserProver = new BrowserProver({
       workerCount: this.config.workerCount,
+      schedule: this.config.schedule,
+      baseDelayMs: this.config.baseDelayMs,
+      maxRetries: this.config.maxRetries,
+      congestionMultiplier: this.config.congestionMultiplier,
+      now: this.config.now,
     });
     this.verifierClient = new VerifierClient({
       baseDelayMs: this.config.baseDelayMs,

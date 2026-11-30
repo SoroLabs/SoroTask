@@ -1,0 +1,4163 @@
+{
+  "generators": {
+    "address": 3,
+    "nonce": 0,
+    "mux_id": 0
+  },
+  "auth": [
+    [],
+    [],
+    [
+      [
+        "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCT4",
+        {
+          "function": {
+            "contract_fn": {
+              "contract_address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM",
+              "function_name": "init_zk_rollup",
+              "args": [
+                {
+                  "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCT4"
+                },
+                {
+                  "map": [
+                    {
+                      "key": {
+                        "symbol": "alpha"
+                      },
+                      "val": {
+                        "bytes": "0769bf9ac56bea3ff40232bcb1b6bd159315d84715b8e679f2d355961915abf02ab799bee0489429554fdb7c8d086475319e63b40b9c5b57cdf1ff3dd9fe2261"
+                      }
+                    },
+                    {
+                      "key": {
+                        "symbol": "beta"
+                      },
+                      "val": {
+                        "bytes": "198e9393920d483a7260bfb731fb5d25f1aa493335a9e71297e485b7aef312c21800deef121f1e76426a00665e5c4479674322d4f75edadd46debd5cd992f6ed090689d0585ff075ec9e99ad690c3395bc4b313370b38ef355acdadcd122975b12c85ea5db8c6deb4aab71808dcb408fe3d1e7690c43d37b4ce6cc0166fa7daa"
+                      }
+                    },
+                    {
+                      "key": {
+                        "symbol": "delta"
+                      },
+                      "val": {
+                        "bytes": "198e9393920d483a7260bfb731fb5d25f1aa493335a9e71297e485b7aef312c21800deef121f1e76426a00665e5c4479674322d4f75edadd46debd5cd992f6ed090689d0585ff075ec9e99ad690c3395bc4b313370b38ef355acdadcd122975b12c85ea5db8c6deb4aab71808dcb408fe3d1e7690c43d37b4ce6cc0166fa7daa"
+                      }
+                    },
+                    {
+                      "key": {
+                        "symbol": "gamma"
+                      },
+                      "val": {
+                        "bytes": "198e9393920d483a7260bfb731fb5d25f1aa493335a9e71297e485b7aef312c21800deef121f1e76426a00665e5c4479674322d4f75edadd46debd5cd992f6ed090689d0585ff075ec9e99ad690c3395bc4b313370b38ef355acdadcd122975b12c85ea5db8c6deb4aab71808dcb408fe3d1e7690c43d37b4ce6cc0166fa7daa"
+                      }
+                    },
+                    {
+                      "key": {
+                        "symbol": "ic"
+                      },
+                      "val": {
+                        "vec": [
+                          {
+                            "bytes": "17c139df0efee0f766bc0204762b774362e4ded88953a39ce849a8a7fa163fa901e0559bacb160664764a357af8a9fe70baa9258e0b959273ffc5718c6d4cc7c"
+                          },
+                          {
+                            "bytes": "17072b2ed3bb8d759a5325f477629386cb6fc6ecb801bd76983a6b86abffe078168ada6cd130dd52017bb54bfa19377aadfe3bf05d18f41b77809f7f60d4af9e"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "bytes": "a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0"
+                }
+              ]
+            }
+          },
+          "sub_invocations": []
+        }
+      ]
+    ],
+    [],
+    [
+      [
+        "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+        {
+          "function": {
+            "contract_fn": {
+              "contract_address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM",
+              "function_name": "settle_zk_rollup_batch",
+              "args": [
+                {
+                  "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+                },
+                {
+                  "map": [
+                    {
+                      "key": {
+                        "symbol": "batch_id"
+                      },
+                      "val": {
+                        "u64": "1"
+                      }
+                    },
+                    {
+                      "key": {
+                        "symbol": "l2_block_end"
+                      },
+                      "val": {
+                        "u64": "1000"
+                      }
+                    },
+                    {
+                      "key": {
+                        "symbol": "l2_block_start"
+                      },
+                      "val": {
+                        "u64": "1"
+                      }
+                    },
+                    {
+                      "key": {
+                        "symbol": "new_state_root"
+                      },
+                      "val": {
+                        "bytes": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1"
+                      }
+                    },
+                    {
+                      "key": {
+                        "symbol": "prev_state_root"
+                      },
+                      "val": {
+                        "bytes": "a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0"
+                      }
+                    },
+                    {
+                      "key": {
+                        "symbol": "task_count"
+                      },
+                      "val": {
+                        "u32": 100
+                      }
+                    },
+                    {
+                      "key": {
+                        "symbol": "total_executions"
+                      },
+                      "val": {
+                        "u64": "6000"
+                      }
+                    },
+                    {
+                      "key": {
+                        "symbol": "transitions_root"
+                      },
+                      "val": {
+                        "bytes": "488342aec07a4af7cbf00bb16fb5b3e47e517956fec195fc6b72e7cc66ac3e77"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "vec": [
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000010000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000001000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "1"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000020000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000002000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "2"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000030000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000003000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "3"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000040000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000004000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "4"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000050000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000005000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "5"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000060000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000006000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "6"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000070000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000007000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "7"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000080000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000008000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "8"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000090000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000009000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "9"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000000a0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000000a000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "10"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000000b0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000000b000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "11"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000000c0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000000c000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "12"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000000d0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000000d000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "13"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000000e0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000000e000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "14"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000000f0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000000f000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "15"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000100000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000010000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "16"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000110000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000011000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "17"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000120000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000012000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "18"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000130000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000013000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "19"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000140000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000014000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "20"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000150000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000015000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "21"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000160000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000016000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "22"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000170000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000017000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "23"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000180000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000018000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "24"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000190000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000019000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "25"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000001a0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000001a000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "26"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000001b0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000001b000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "27"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000001c0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000001c000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "28"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000001d0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000001d000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "29"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000001e0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000001e000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "30"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000001f0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000001f000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "31"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000200000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000020000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "32"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000210000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000021000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "33"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000220000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000022000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "34"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000230000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000023000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "35"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000240000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000024000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "36"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000250000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000025000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "37"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000260000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000026000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "38"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000270000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000027000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "39"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000280000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000028000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "40"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000290000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000029000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "41"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000002a0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000002a000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "42"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000002b0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000002b000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "43"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000002c0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000002c000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "44"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000002d0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000002d000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "45"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000002e0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000002e000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "46"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000002f0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000002f000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "47"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000300000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000030000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "48"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000310000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000031000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "49"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000320000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000032000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "50"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000330000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000033000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "51"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000340000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000034000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "52"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000350000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000035000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "53"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000360000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000036000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "54"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000370000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000037000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "55"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000380000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000038000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "56"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000390000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000039000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "57"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000003a0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000003a000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "58"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000003b0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000003b000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "59"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000003c0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000003c000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "60"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000003d0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000003d000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "61"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000003e0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000003e000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "62"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000003f0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000003f000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "63"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000400000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000040000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "64"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000410000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000041000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "65"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000420000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000042000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "66"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000430000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000043000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "67"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000440000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000044000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "68"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000450000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000045000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "69"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000460000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000046000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "70"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000470000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000047000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "71"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000480000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000048000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "72"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000490000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000049000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "73"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000004a0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000004a000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "74"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000004b0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000004b000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "75"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000004c0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000004c000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "76"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000004d0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000004d000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "77"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000004e0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000004e000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "78"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000004f0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000004f000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "79"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000500000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000050000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "80"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000510000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000051000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "81"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000520000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000052000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "82"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000530000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000053000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "83"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000540000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000054000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "84"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000550000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000055000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "85"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000560000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000056000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "86"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000570000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000057000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "87"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000580000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000058000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "88"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000590000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000059000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "89"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000005a0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000005a000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "90"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000005b0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000005b000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "91"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000005c0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000005c000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "92"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000005d0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000005d000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "93"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000005e0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000005e000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "94"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000005f0000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "000000000000005f000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "95"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000600000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000060000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "96"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000610000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000061000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "97"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000620000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000062000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "98"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000630000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000063000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "99"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "executions"
+                          },
+                          "val": {
+                            "u32": 60
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "post_state"
+                          },
+                          "val": {
+                            "bytes": "00000000000000640000000000000000000000000000000000000000000000ff"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "pre_state"
+                          },
+                          "val": {
+                            "bytes": "0000000000000064000000000000000000000000000000000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_id"
+                          },
+                          "val": {
+                            "u64": "100"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "map": [
+                    {
+                      "key": {
+                        "symbol": "a"
+                      },
+                      "val": {
+                        "bytes": "12dcf0ab288deb0476f40bd92a7971623304d27417fba2fb9049535f4adc863b1223e5d507eb2624f072d636ca9131d570c96b1b6d0acae876f9538382393e4b"
+                      }
+                    },
+                    {
+                      "key": {
+                        "symbol": "b"
+                      },
+                      "val": {
+                        "bytes": "198e9393920d483a7260bfb731fb5d25f1aa493335a9e71297e485b7aef312c21800deef121f1e76426a00665e5c4479674322d4f75edadd46debd5cd992f6ed090689d0585ff075ec9e99ad690c3395bc4b313370b38ef355acdadcd122975b12c85ea5db8c6deb4aab71808dcb408fe3d1e7690c43d37b4ce6cc0166fa7daa"
+                      }
+                    },
+                    {
+                      "key": {
+                        "symbol": "c"
+                      },
+                      "val": {
+                        "bytes": "2a14705537b009189da8808651eecdb82482477fe92ac12ca8b71f80fc3d49ef2df7ee7f243ea8b38e1ddf14029258877a618c779fd4717db6177e19ea67ec38"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "sub_invocations": []
+        }
+      ]
+    ],
+    [],
+    [],
+    []
+  ],
+  "ledger": {
+    "protocol_version": 28,
+    "sequence_number": 0,
+    "timestamp": 0,
+    "network_id": "0000000000000000000000000000000000000000000000000000000000000000",
+    "base_reserve": 0,
+    "min_persistent_entry_ttl": 4096,
+    "min_temp_entry_ttl": 16,
+    "max_entry_ttl": 6312000,
+    "ledger_entries": [
+      {
+        "entry": {
+          "last_modified_ledger_seq": 0,
+          "data": {
+            "contract_data": {
+              "ext": "v0",
+              "contract": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM",
+              "key": {
+                "vec": [
+                  {
+                    "symbol": "RollupBatch"
+                  },
+                  {
+                    "u64": "1"
+                  }
+                ]
+              },
+              "durability": "persistent",
+              "val": {
+                "map": [
+                  {
+                    "key": {
+                      "symbol": "commitment"
+                    },
+                    "val": {
+                      "bytes": "f57c898aedc697f19e3982b7388628431a6af2a4fcb2d242850b379cf49e7b36"
+                    }
+                  },
+                  {
+                    "key": {
+                      "symbol": "header"
+                    },
+                    "val": {
+                      "map": [
+                        {
+                          "key": {
+                            "symbol": "batch_id"
+                          },
+                          "val": {
+                            "u64": "1"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "l2_block_end"
+                          },
+                          "val": {
+                            "u64": "1000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "l2_block_start"
+                          },
+                          "val": {
+                            "u64": "1"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "new_state_root"
+                          },
+                          "val": {
+                            "bytes": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "prev_state_root"
+                          },
+                          "val": {
+                            "bytes": "a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "task_count"
+                          },
+                          "val": {
+                            "u32": 100
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "total_executions"
+                          },
+                          "val": {
+                            "u64": "6000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "symbol": "transitions_root"
+                          },
+                          "val": {
+                            "bytes": "488342aec07a4af7cbf00bb16fb5b3e47e517956fec195fc6b72e7cc66ac3e77"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "symbol": "keeper"
+                    },
+                    "val": {
+                      "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+                    }
+                  },
+                  {
+                    "key": {
+                      "symbol": "settled_at"
+                    },
+                    "val": {
+                      "u64": "0"
+                    }
+                  },
+                  {
+                    "key": {
+                      "symbol": "settled_ledger"
+                    },
+                    "val": {
+                      "u32": 0
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "ext": "v0"
+        },
+        "live_until": 4095
+      },
+      {
+        "entry": {
+          "last_modified_ledger_seq": 0,
+          "data": {
+            "contract_data": {
+              "ext": "v0",
+              "contract": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM",
+              "key": {
+                "vec": [
+                  {
+                    "symbol": "RollupNextBatchId"
+                  }
+                ]
+              },
+              "durability": "persistent",
+              "val": {
+                "u64": "2"
+              }
+            }
+          },
+          "ext": "v0"
+        },
+        "live_until": 4095
+      },
+      {
+        "entry": {
+          "last_modified_ledger_seq": 0,
+          "data": {
+            "contract_data": {
+              "ext": "v0",
+              "contract": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM",
+              "key": {
+                "vec": [
+                  {
+                    "symbol": "RollupStateRoot"
+                  }
+                ]
+              },
+              "durability": "persistent",
+              "val": {
+                "bytes": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1"
+              }
+            }
+          },
+          "ext": "v0"
+        },
+        "live_until": 4095
+      },
+      {
+        "entry": {
+          "last_modified_ledger_seq": 0,
+          "data": {
+            "contract_data": {
+              "ext": "v0",
+              "contract": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM",
+              "key": {
+                "vec": [
+                  {
+                    "symbol": "RollupVerifyingKey"
+                  }
+                ]
+              },
+              "durability": "persistent",
+              "val": {
+                "map": [
+                  {
+                    "key": {
+                      "symbol": "alpha"
+                    },
+                    "val": {
+                      "bytes": "0769bf9ac56bea3ff40232bcb1b6bd159315d84715b8e679f2d355961915abf02ab799bee0489429554fdb7c8d086475319e63b40b9c5b57cdf1ff3dd9fe2261"
+                    }
+                  },
+                  {
+                    "key": {
+                      "symbol": "beta"
+                    },
+                    "val": {
+                      "bytes": "198e9393920d483a7260bfb731fb5d25f1aa493335a9e71297e485b7aef312c21800deef121f1e76426a00665e5c4479674322d4f75edadd46debd5cd992f6ed090689d0585ff075ec9e99ad690c3395bc4b313370b38ef355acdadcd122975b12c85ea5db8c6deb4aab71808dcb408fe3d1e7690c43d37b4ce6cc0166fa7daa"
+                    }
+                  },
+                  {
+                    "key": {
+                      "symbol": "delta"
+                    },
+                    "val": {
+                      "bytes": "198e9393920d483a7260bfb731fb5d25f1aa493335a9e71297e485b7aef312c21800deef121f1e76426a00665e5c4479674322d4f75edadd46debd5cd992f6ed090689d0585ff075ec9e99ad690c3395bc4b313370b38ef355acdadcd122975b12c85ea5db8c6deb4aab71808dcb408fe3d1e7690c43d37b4ce6cc0166fa7daa"
+                    }
+                  },
+                  {
+                    "key": {
+                      "symbol": "gamma"
+                    },
+                    "val": {
+                      "bytes": "198e9393920d483a7260bfb731fb5d25f1aa493335a9e71297e485b7aef312c21800deef121f1e76426a00665e5c4479674322d4f75edadd46debd5cd992f6ed090689d0585ff075ec9e99ad690c3395bc4b313370b38ef355acdadcd122975b12c85ea5db8c6deb4aab71808dcb408fe3d1e7690c43d37b4ce6cc0166fa7daa"
+                    }
+                  },
+                  {
+                    "key": {
+                      "symbol": "ic"
+                    },
+                    "val": {
+                      "vec": [
+                        {
+                          "bytes": "17c139df0efee0f766bc0204762b774362e4ded88953a39ce849a8a7fa163fa901e0559bacb160664764a357af8a9fe70baa9258e0b959273ffc5718c6d4cc7c"
+                        },
+                        {
+                          "bytes": "17072b2ed3bb8d759a5325f477629386cb6fc6ecb801bd76983a6b86abffe078168ada6cd130dd52017bb54bfa19377aadfe3bf05d18f41b77809f7f60d4af9e"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "ext": "v0"
+        },
+        "live_until": 4095
+      },
+      {
+        "entry": {
+          "last_modified_ledger_seq": 0,
+          "data": {
+            "contract_data": {
+              "ext": "v0",
+              "contract": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM",
+              "key": "ledger_key_contract_instance",
+              "durability": "persistent",
+              "val": {
+                "contract_instance": {
+                  "executable": {
+                    "wasm": "a41146d7d116b29faf18d228425fa97194e16df1d4f3e5d4f51c58ca557fcc6d"
+                  },
+                  "storage": [
+                    {
+                      "key": {
+                        "vec": [
+                          {
+                            "symbol": "AdminAddress"
+                          }
+                        ]
+                      },
+                      "val": {
+                        "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCT4"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "ext": "v0"
+        },
+        "live_until": 4095
+      },
+      {
+        "entry": {
+          "last_modified_ledger_seq": 0,
+          "data": {
+            "contract_data": {
+              "ext": "v0",
+              "contract": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCT4",
+              "key": {
+                "ledger_key_nonce": {
+                  "nonce": "801925984706572462"
+                }
+              },
+              "durability": "temporary",
+              "val": "void"
+            }
+          },
+          "ext": "v0"
+        },
+        "live_until": 6311999
+      },
+      {
+        "entry": {
+          "last_modified_ledger_seq": 0,
+          "data": {
+            "contract_data": {
+              "ext": "v0",
+              "contract": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "key": {
+                "ledger_key_nonce": {
+                  "nonce": "5541220902715666415"
+                }
+              },
+              "durability": "temporary",
+              "val": "void"
+            }
+          },
+          "ext": "v0"
+        },
+        "live_until": 6311999
+      },
+      {
+        "entry": {
+          "last_modified_ledger_seq": 0,
+          "data": {
+            "contract_code": {
+              "ext": "v0",
+              "hash": "a41146d7d116b29faf18d228425fa97194e16df1d4f3e5d4f51c58ca557fcc6d",
+              "code": "746573745f636f6e74726163745f666f725f636f6e74726163745f69645f4341414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414144324b4d"
+            }
+          },
+          "ext": "v0"
+        },
+        "live_until": 4095
+      }
+    ]
+  },
+  "events": []
+}

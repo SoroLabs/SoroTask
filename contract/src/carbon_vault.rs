@@ -174,7 +174,14 @@ mod tests {
     pub struct TestHarness;
 
     fn configured(env: &Env, fee_bps: u32, sweep_threshold: i128) {
-        set_config(env, &VaultConfig { fee_bps, sweep_threshold }).unwrap();
+        set_config(
+            env,
+            &VaultConfig {
+                fee_bps,
+                sweep_threshold,
+            },
+        )
+        .unwrap();
     }
 
     #[test]

@@ -460,7 +460,9 @@ fn test_deposit_withdraw_cancel_boundary_defenses() {
 
     client.deposit_gas(&task_id, &creator, &5_000);
     // Overflow on deposit (balance + i128::MAX) must reject cleanly
-    assert!(client.try_deposit_gas(&task_id, &creator, &i128::MAX).is_err());
+    assert!(client
+        .try_deposit_gas(&task_id, &creator, &i128::MAX)
+        .is_err());
     // Over-withdrawal must reject cleanly
     assert!(client.try_withdraw_gas(&task_id, &i128::MAX).is_err());
 
@@ -649,7 +651,8 @@ fn test_mutation_kill_rate_100_percent_on_critical_math() {
             MathMutant::SplitDropZeroBpsGuardAndDivideByBps => {
                 // Mutant panics or errors on 0 bps, whereas reference returns Ok((0, 1_000))
                 let res = std::panic::catch_unwind(|| {
-                    let _ = 1_000i128 / 0i128;
+                    let zero = std::hint::black_box(0i128);
+                    let _ = 1_000i128 / zero;
                 });
                 res.is_err() && split_execution_fee(1_000, 0) == Ok((0, 1_000))
             }
@@ -741,4 +744,3 @@ fn test_mutation_kill_rate_100_percent_on_critical_math() {
 
     assert_eq!(killed, mutants.len(), "Expected 100% mutation kill rate");
 }
-

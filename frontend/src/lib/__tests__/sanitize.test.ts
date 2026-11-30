@@ -134,7 +134,7 @@ describe("addSafeLinkAttributes", () => {
     expect(result).toBe(
       '<a href="https://example.com" target="_blank" rel="noopener noreferrer">link</a>',
     );
-    expect(result).not.toContain("opener");
+    expect(result).not.toContain('rel="opener"');
   });
 
   it("handles multiple links", () => {

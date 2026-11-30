@@ -43,7 +43,9 @@ export class MockWalletProvider {
     }, account);
 
     const connectBtn = this.page.getByTestId("connect-wallet-button");
-    await connectBtn.waitFor({ state: "visible", timeout: 10000 }).catch(() => {});
+    if (typeof connectBtn.waitFor === "function") {
+      await connectBtn.waitFor({ state: "visible", timeout: 10000 }).catch(() => {});
+    }
     if (await connectBtn.isVisible().catch(() => false)) {
       await connectBtn.click({ timeout: 10000 }).catch(() => {});
     }

@@ -646,12 +646,28 @@ function formatRecord(level, record) {
   return base;
 }
 
+function redactSensitiveExport(obj) {
+  if (!obj || typeof obj !== 'object') return obj;
+  const copy = Array.isArray(obj) ? [] : {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (SENSITIVE_KEY_SET.has(k.toLowerCase())) {
+      copy[k] = '[Redacted]';
+    } else if (typeof v === 'object' && v !== null) {
+      copy[k] = redactSensitiveExport(v);
+    } else {
+      copy[k] = v;
+    }
+  }
+  return copy;
+}
+
 function structured(level, record) {
   if (!DEFAULT_OPTIONS.enabled) return;
   const levelRank = LOG_LEVELS[level];
-  if (levelRank < LOG_LEVELS[DEFAULT_OPTIONS.level]) return;
+  if (levelRank > LOG_LEVELS[DEFAULT_OPTIONS.level]) return;
   const formatted = formatRecord(level, record);
-  DEFAULT_OPTIONS.exporter.exportLog(formatted);
+  const exported = redactSensitiveExport(formatted);
+  DEFAULT_OPTIONS.exporter.exportLog(exported);
   return formatted;
 }
 

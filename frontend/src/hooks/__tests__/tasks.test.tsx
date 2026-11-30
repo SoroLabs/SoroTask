@@ -14,6 +14,8 @@ import {
 } from "../../lib/mockApi/tasks";
 import { taskKeys } from "../../lib/query/keys";
 
+jest.mock("../../lib/api/tasks", () => jest.requireActual("../../lib/mockApi/tasks"));
+
 function makeWrapper(client?: QueryClient) {
   const queryClient =
     client ??

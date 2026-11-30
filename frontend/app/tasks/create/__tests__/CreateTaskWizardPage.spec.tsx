@@ -94,7 +94,7 @@ describe('CreateTaskWizardPage', () => {
       expect(simulateTaskCall).toHaveBeenCalled();
     });
 
-    fireEvent.click(screen.getByRole('button', { name: /back/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^back$/i }));
     fireEvent.change(screen.getByPlaceholderText(/execute_cron/i), {
       target: { value: 'another_function' },
     });

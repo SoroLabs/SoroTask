@@ -1,7 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const promClient = require('prom-client');
-const { _Server } = require('socket.io');
+const { Server } = require('socket.io');
 const { constantTimeEqual, requireAdminAuth } = require('./auth');
 const { URL } = require('url');
 const { createLogger } = require('./logger');
@@ -776,7 +776,6 @@ class MetricsServer {
     this.deploymentColor = normalizeDeploymentColor(
       options.deploymentColor || process.env.DEPLOYMENT_COLOR,
     );
-    this.register = new promClient.Registry();
 
     // Instantiate IndicatorRegistry for SLO observability.
     // When metrics are disabled (no port configured), recordXxx() calls become no-ops

@@ -39,14 +39,14 @@ describe('i18n catalog', () => {
     const englishKeys = Object.keys(flatten(en)).sort();
 
     for (const [locale, catalog] of Object.entries(catalogs)) {
-      expect(Object.keys(flatten(catalog)).sort(), locale).toEqual(englishKeys);
+      expect(Object.keys(flatten(catalog)).sort()).toEqual(englishKeys);
     }
   });
 
   it('has no empty translations', () => {
     for (const [locale, catalog] of Object.entries(catalogs)) {
       for (const [key, value] of Object.entries(flatten(catalog))) {
-        expect(value.trim(), `${locale}:${key}`).not.toBe('');
+        expect(value.trim()).not.toBe('');
       }
     }
   });

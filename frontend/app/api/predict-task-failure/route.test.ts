@@ -1,11 +1,12 @@
+/**
+ * @jest-environment node
+ */
 import { POST } from './route';
 
 function request(body: unknown) {
-  return new Request('http://localhost/api/predict-task-failure', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
+  return {
+    json: async () => body,
+  } as unknown as Request;
 }
 
 describe('POST /api/predict-task-failure', () => {
