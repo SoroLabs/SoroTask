@@ -19,11 +19,11 @@
     "lint": "npm run lint --workspaces --if-present"
   },
   "devDependencies": {
-    "eslint": "^10.11.0",
-    "express": "^4.22.3",
+    "eslint": "^10.16.0",
+    "express": "^5.3.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.5.1",
-    "prettier": "^3.9.10",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.2",
     "tsx": "npm:tsx@latest"
   }
 }
