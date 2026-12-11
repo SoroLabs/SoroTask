@@ -1,0 +1,6 @@
+# cargo-mutants configuration for SC-FINAL-49.
+# Paths are relative to the repository (Cargo workspace) root, which is where
+# cargo-mutants looks for this file.
+examine_globs = ["contract/src/math.rs"]
+exclude_globs = ["contract/fuzz/**"]
+timeout_multiplier = 2.0

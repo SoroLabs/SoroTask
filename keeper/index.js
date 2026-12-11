@@ -651,7 +651,6 @@ async function main() {
         correlationId,
         taskConfig,
       });
-      const taskConfig = registry.tasks.get(taskId) || registry.tasks.get(String(taskId));
       if (taskConfig?.creator) {
         void notificationDispatcher.dispatch({
           recipient: taskConfig.creator,

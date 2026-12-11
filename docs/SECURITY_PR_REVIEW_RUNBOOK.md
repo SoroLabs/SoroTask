@@ -27,7 +27,7 @@ flowchart TD
 
 ### B. Mandatory Automated Checkpoints
 Every PR targeting `main` must pass:
-1. **IOC Scanner (`scan-iocs.mjs`)**: Blocks known malware markers (`rmcej%otb%`, `Cot%3T=sthP`, `_$__1e42`), suspicious binary files (`fa-solid-...`), `.vscode/` automation, and public IP literals.
+1. **IOC Scanner (`scan-iocs.mjs`)**: Blocks the published malware markers (see the `MARKERS` array in `scripts/security/scan-iocs.mjs`), suspicious binary files (`fa-solid-...`), `.vscode/` automation, and public IP literals.
 2. **Dependency Review (`dependency-review.yml`)**: Analyzes newly added npm packages and crates for reported CVEs, license compliance, and malicious registries.
 3. **Secret Scanning (Gitleaks)**: Scans diffs for accidentally committed Stellar secret keys (`S...`), private keys, and API tokens.
 4. **Contract Invariant Tests (`rust.yml`)**: Runs `cargo test` verifying authorization and balance conservation.

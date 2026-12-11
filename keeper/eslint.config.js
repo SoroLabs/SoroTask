@@ -1,5 +1,6 @@
 const nodeGlobals = {
   AbortController: 'readonly',
+  AbortSignal: 'readonly',
   Buffer: 'readonly',
   clearInterval: 'readonly',
   clearTimeout: 'readonly',

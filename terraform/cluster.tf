@@ -1,8 +1,25 @@
 # ── KMS: cluster secrets + state encryption ──────────────────────────────────
+data "aws_caller_identity" "current" {}
+
 resource "aws_kms_key" "cluster" {
   description             = "SoroTask ${var.environment} secrets"
   deletion_window_in_days = 14
   enable_key_rotation     = true
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid    = "EnableAccountAdministration"
+        Effect = "Allow"
+        Principal = {
+          AWS = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:root"
+        }
+        Action   = "kms:*"
+        Resource = "*"
+      }
+    ]
+  })
 }
 
 resource "aws_kms_alias" "cluster" {
@@ -38,7 +55,7 @@ resource "aws_eks_cluster" "primary" {
   role_arn = aws_iam_role.eks.arn
   version  = "1.30"
 
-  enabled_cluster_log_types = ["api", "audit", "authenticator"]
+  enabled_cluster_log_types = ["api", "audit", "authenticator", "controllerManager", "scheduler"]
 
   encryption_config {
     provider {

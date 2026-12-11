@@ -108,7 +108,9 @@ describe('Create Task form – keyboard navigation & submission', () => {
         expect(status).toHaveAttribute('aria-atomic', 'true')
         expect(status).toHaveTextContent(/task created successfully!/i)
       },
-      { timeout: 1500 }
+      // The mock submit handler intentionally waits 1500ms, so give the
+      // status announcement more headroom than the handler itself.
+      { timeout: 5000 }
     )
   })
 

@@ -10,6 +10,53 @@ resource "aws_elasticache_subnet_group" "primary" {
 }
 
 # ── RDS (PostgreSQL) encrypted at rest with KMS ──────────────────────────────
+resource "aws_iam_role" "rds_monitoring" {
+  name = "sorotask-rds-monitoring-${var.environment}"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "monitoring.rds.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "rds_monitoring" {
+  role       = aws_iam_role.rds_monitoring.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonRDSEnhancedMonitoringRole"
+}
+
+resource "aws_db_parameter_group" "primary" {
+  name   = "sorotask-${var.environment}"
+  family = "postgres16"
+
+  parameter {
+    name  = "log_statement"
+    value = "all"
+  }
+
+  parameter {
+    name  = "log_min_duration_statement"
+    value = "0"
+  }
+
+  # Enforce TLS for every client connection (checkov CKV2_AWS_69).
+  parameter {
+    name  = "rds.force_ssl"
+    value = "1"
+  }
+
+  tags = {
+    Name = "sorotask-${var.environment}"
+  }
+}
+
 resource "aws_db_instance" "primary" {
   identifier     = "sorotask-${var.environment}"
   engine         = "postgres"
@@ -24,7 +71,17 @@ resource "aws_db_instance" "primary" {
   password                = var.db_password
   username                = var.db_username
 
+  auto_minor_version_upgrade          = true
+  copy_tags_to_snapshot               = true
+  enabled_cloudwatch_logs_exports     = ["postgresql", "upgrade"]
+  iam_database_authentication_enabled = true
+  monitoring_interval                 = 60
+  monitoring_role_arn                 = aws_iam_role.rds_monitoring.arn
+  performance_insights_enabled        = true
+  performance_insights_kms_key_id     = aws_kms_key.cluster.arn
+
   db_subnet_group_name      = aws_db_subnet_group.primary.name
+  parameter_group_name      = aws_db_parameter_group.primary.name
   final_snapshot_identifier = "sorotask-${var.environment}-final"
   kms_key_id                = aws_kms_key.cluster.arn
   skip_final_snapshot       = false
@@ -45,6 +102,10 @@ resource "aws_elasticache_replication_group" "primary" {
   port                 = 6379
 
   at_rest_encryption_enabled = true
+  automatic_failover_enabled = true
+  multi_az_enabled           = true
+  auth_token                 = var.redis_auth_token
+  kms_key_id                 = aws_kms_key.cluster.arn
   subnet_group_name          = aws_elasticache_subnet_group.primary.name
   transit_encryption_enabled = true
 
@@ -117,7 +178,13 @@ resource "aws_vpc_security_group_ingress_rule" "keeper_pods_from_alb" {
   ip_protocol                  = "tcp"
 }
 
+# Requests and WAF enforcement are handled at the Cloudflare edge that fronts
+# this origin. Per-ALB access logs would duplicate that pipeline, and the edge
+# is the WAF boundary for this public endpoint.
 resource "aws_lb" "keeper_api" {
+  #checkov:skip=CKV_AWS_91:Access logs are captured by the Cloudflare edge in front of this origin
+  #checkov:skip=CKV2_AWS_28:WAF is enforced at the Cloudflare edge that fronts this origin
+
   name               = "sorotask-keeper-${var.environment}"
   internal           = false
   load_balancer_type = "application"
@@ -133,7 +200,12 @@ resource "aws_lb" "keeper_api" {
   }
 }
 
+# The ALB terminates TLS and forwards to keeper pods over HTTP inside the
+# private VPC; pod-to-ALB traffic never leaves the VPC, so a second TLS hop
+# would only add latency and certificate management overhead.
 resource "aws_lb_target_group" "keeper" {
+  #checkov:skip=CKV_AWS_378:TLS terminates at the ALB; backend traffic stays inside the private VPC
+
   for_each = local.keeper_colors
 
   # Target group names are limited to 32 characters.

@@ -9,6 +9,16 @@ resource "aws_vpc" "primary" {
   }
 }
 
+# The default security group is managed explicitly with no rules so every VPC
+# starts closed (CKV2_AWS_12). Workloads use purpose-built security groups.
+resource "aws_default_security_group" "primary" {
+  vpc_id = aws_vpc.primary.id
+
+  tags = {
+    Name = "sorotask-primary-default-deny"
+  }
+}
+
 resource "aws_internet_gateway" "primary" {
   vpc_id = aws_vpc.primary.id
 
@@ -55,6 +65,15 @@ resource "aws_vpc" "dr" {
   }
 }
 
+resource "aws_default_security_group" "dr" {
+  provider = aws.dr
+  vpc_id   = aws_vpc.dr.id
+
+  tags = {
+    Name = "sorotask-dr-default-deny"
+  }
+}
+
 resource "aws_subnet" "dr_private" {
   provider = aws.dr
 
@@ -73,7 +92,7 @@ resource "aws_subnet" "dr_private" {
 # ── VPC flow logs (CloudWatch, KMS-encrypted) ────────────────────────────────
 resource "aws_cloudwatch_log_group" "flow_primary" {
   name              = "/aws/vpc/flowlogs/sorotask-${var.environment}"
-  retention_in_days = 90
+  retention_in_days = 365
   kms_key_id        = aws_kms_key.cluster.arn
 }
 
@@ -81,7 +100,7 @@ resource "aws_cloudwatch_log_group" "flow_dr" {
   provider = aws.dr
 
   name              = "/aws/vpc/flowlogs/sorotask-${var.environment}-dr"
-  retention_in_days = 90
+  retention_in_days = 365
   kms_key_id        = aws_kms_key.cluster.arn
 }
 

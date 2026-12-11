@@ -47,10 +47,5 @@
         }
       ]
     }
-  ],
-  "routes": [
-    {
-      "handle": "filesystem"
-    }
   ]
 }

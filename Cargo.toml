@@ -6,6 +6,9 @@ members = [
     "contract/crates/resolvers/price_threshold_resolver",
     "contract/crates/resolvers/token_balance_resolver",
 ]
+# The cargo-fuzz harness has its own dependency graph and is checked
+# standalone in CI (`cargo check --manifest-path contract/fuzz/Cargo.toml`).
+exclude = ["contract/fuzz"]
 
 [workspace.lints.clippy]
 all = { level = "allow", priority = -1 }

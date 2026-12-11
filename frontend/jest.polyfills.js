@@ -20,10 +20,24 @@ if (typeof global.setImmediate === 'undefined') {
   globalThis.clearImmediate = timers.clearImmediate;
 }
 
-const { Request, Response, Headers } = require('undici');
-global.Request = Request;
-global.Response = Response;
-global.Headers = Headers;
-globalThis.Request = Request;
-globalThis.Response = Response;
-globalThis.Headers = Headers;
+// Prefer the fetch primitives already provided by Node (>=18). `undici` is
+// bundled inside Node but is not always resolvable as a standalone module, so
+// only load it when the runtime truly lacks these globals.
+let undici = {};
+try {
+  undici = require('undici');
+} catch {
+  // Not installed/hoisted; fall back to Node's built-in implementations.
+}
+
+const { Request, Response, Headers } = {
+  Request: globalThis.Request || undici.Request,
+  Response: globalThis.Response || undici.Response,
+  Headers: globalThis.Headers || undici.Headers,
+};
+if (Request) global.Request = Request;
+if (Response) global.Response = Response;
+if (Headers) global.Headers = Headers;
+if (Request) globalThis.Request = Request;
+if (Response) globalThis.Response = Response;
+if (Headers) globalThis.Headers = Headers;

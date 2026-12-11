@@ -56,6 +56,12 @@ variable "db_password" {
   sensitive   = true
 }
 
+variable "redis_auth_token" {
+  description = "AUTH token for the ElastiCache replication group (16-128 characters)."
+  type        = string
+  sensitive   = true
+}
+
 # ── Keeper blue/green deployment (#1657) ─────────────────────────────────────
 variable "keeper_api_certificate_arn" {
   description = "ACM certificate ARN for the keeper API HTTPS listener."

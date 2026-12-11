@@ -1,6 +1,6 @@
 #![no_main]
 
-use libfuzzer-sys::fuzz_target;
+use libfuzzer_sys::fuzz_target;
 use soroban_sdk::{testutils::Address as _, Address, Env, Symbol, Vec};
 use soro_task_contract::{SoroTaskContract, SoroTaskContractClient, TaskConfig};
 

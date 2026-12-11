@@ -244,6 +244,34 @@ mod tests {
     }
 
     #[test]
+    fn mul_accepts_exact_i128_bounds_and_rejects_beyond_them() {
+        let one = FixedPoint128::from_raw(FP_SCALE);
+
+        // The exact i128 bounds are representable and must be accepted.
+        // This distinguishes `>`/`<` from the `>=`/`<=` boundary mutations.
+        assert_eq!(
+            FixedPoint128::mul(FixedPoint128::from_raw(i128::MAX), one)
+                .unwrap()
+                .mantissa,
+            i128::MAX
+        );
+        assert_eq!(
+            FixedPoint128::mul(FixedPoint128::from_raw(i128::MIN), one)
+                .unwrap()
+                .mantissa,
+            i128::MIN
+        );
+
+        // Scaling MIN by slightly more than one unit lands just below
+        // i128::MIN, so the result must overflow rather than equal the bound.
+        assert!(FixedPoint128::mul(
+            FixedPoint128::from_raw(i128::MIN),
+            FixedPoint128::from_raw(FP_SCALE + 1),
+        )
+        .is_err());
+    }
+
+    #[test]
     fn from_whole_and_mul_preserves_value() {
         let a = FixedPoint128::from_whole(42).unwrap();
         let one = FixedPoint128::from_raw(FP_SCALE);
