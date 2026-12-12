@@ -158,7 +158,10 @@ describe('RPCBenchmarkDaemon - Unit Tests', () => {
     await daemon.runBenchmarkCycle();
 
     const picks = { 'https://fast.rpc': 0, 'https://med.rpc': 0, 'https://slow.rpc': 0 };
-    for (let i = 0; i < 300; i += 1) {
+    // Latency-weighted selection is probabilistic, so use a large sample: at
+    // 300 draws the expected count for the slowest endpoint is below 1, and a
+    // single lucky draw could outnumber the medium endpoint and flake CI.
+    for (let i = 0; i < 5000; i += 1) {
       const sel = daemon.selectEndpoint();
       picks[sel.url] += 1;
       daemon.recordCallResult(sel.url, {

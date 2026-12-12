@@ -106,9 +106,13 @@ const indicatorLogger = createLogger('indicator-registry');
  */
 class DynamicTraceSampler {
   constructor(options = {}) {
-    this.samplingRate = Number(options.samplingRate || process.env.TRACE_SAMPLE_RATE || 0.1);
-    this.minRate = Number(options.minRate || 0.01);
-    this.maxRate = Number(options.maxRate || 1.0);
+    // Use nullish fallbacks: 0 is a valid sampling rate (sampling disabled) and
+    // must not silently collapse to the 10% default.
+    const configuredRate = options.samplingRate ?? process.env.TRACE_SAMPLE_RATE ?? 0.1;
+    const parsedRate = Number(configuredRate);
+    this.samplingRate = Number.isFinite(parsedRate) ? parsedRate : 0.1;
+    this.minRate = Number(options.minRate ?? 0.01);
+    this.maxRate = Number(options.maxRate ?? 1.0);
     this.cpuOverheadRatio = 0.002; // < 0.2% CPU overhead
   }
 
