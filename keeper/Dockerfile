@@ -9,8 +9,11 @@ WORKDIR /app
 # Copy package manifests first for better layer caching.
 COPY package*.json ./
 
-# Install production dependencies only.
-RUN npm ci --omit=dev --legacy-peer-deps && npm cache clean --force
+# Install production dependencies only. The standalone keeper lockfile can lag
+# behind package.json (the root workspace lock is canonical for development),
+# so resolve from package.json here instead of failing `npm ci` on drift.
+RUN npm install --omit=dev --legacy-peer-deps --no-audit --no-fund \
+    && npm cache clean --force
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Stage 2 – final runtime (Distroless)

@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
-import { cookies } from "next/headers";
+import type { Metadata, Viewport } from "next";
+import { cookies, headers } from "next/headers";
 import "./globals.css";
 import { CommandPalette } from "@/components/CommandPalette";
-import { LocaleProvider } from "@/context/LocaleContext";
+import { AppProviders } from "@/app/components/AppProviders";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE, LOCALE_COOKIE, type Locale } from "@/i18n";
 import { getTextDirection } from "@/i18n/formatting";
+import { ThemeInitScript } from "./theme-init";
 
 export const metadata: Metadata = {
   title: "SoroTask Frontend Performance Monitoring",
@@ -50,6 +51,9 @@ export default async function RootLayout({
   const locale = cookieLocale && SUPPORTED_LOCALES.includes(cookieLocale)
     ? cookieLocale
     : DEFAULT_LOCALE;
+  // The proxy generates a per-request CSP nonce; layouts need it to tag inline
+  // styles so they are allowed by the policy.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   return (
     <html lang={locale} dir={getTextDirection(locale)} suppressHydrationWarning>
@@ -77,16 +81,16 @@ export default async function RootLayout({
             `,
           }}
         />
-        <ThemeInitScript />
+        <ThemeInitScript nonce={nonce} />
       </head>
       <body className="antialiased">
-        <LocaleProvider defaultLocale={locale}>
+        <AppProviders defaultLocale={locale}>
           <CommandPalette />
           <div className="fixed bottom-4 right-4 z-50">
             <LocaleSwitcher compact showLabel={false} />
           </div>
           {children}
-        </LocaleProvider>
+        </AppProviders>
       </body>
     </html>
   );
