@@ -148,16 +148,16 @@ jobs:
             http://localhost:4000/api/health \
             http://localhost:3100/health; do
             echo "Waiting for $url ..."
-            for i in {1..30}; do
+            for i in {1..60}; do
               if curl -fsS "$url" > /dev/null 2>&1; then
                 echo "Service ready: $url"
                 break
               fi
-              if [ "$i" -eq 30 ]; then
-                echo "::error::Service did not become healthy: $url"
+              if [ "$i" -eq 60 ]; then
+                echo "::error::Service did not become healthy after 300s: $url"
                 exit 1
               fi
-              sleep 3
+              sleep 5
             done
           done
 
