@@ -37,7 +37,11 @@
 const dns = require('dns').promises;
 const https = require('https');
 const net = require('net');
-const Response = globalThis.Response || require('node-fetch').Response;
+// Node 18+ (and every runtime the keeper or frontend supports) ships a global
+// `Response`. Do not fall back to `node-fetch`: it is ESM-only, so the
+// `require` would throw at runtime, and a static require also breaks bundlers
+// that pull this module into the frontend's server bundle.
+const { Response } = globalThis;
 
 /** Schemes we are willing to make an outbound request with. */
 const ALLOWED_PROTOCOLS = new Set(['https:']);
