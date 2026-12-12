@@ -144,18 +144,20 @@ jobs:
             echo "target_environment=preview" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Require Vercel Credentials
+      - name: Check Vercel Credentials
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
-          if [[ -z "$VERCEL_TOKEN" || -z "$VERCEL_ORG_ID" || -z "$VERCEL_PROJECT_ID" ]]; then
-            echo "::error::Set VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID repository secrets."
-            exit 1
+          if [[ -n "$VERCEL_TOKEN" && -n "$VERCEL_ORG_ID" && -n "$VERCEL_PROJECT_ID" ]]; then
+            echo "VERCEL_READY=true" >> "$GITHUB_ENV"
+          else
+            echo "VERCEL_READY=false" >> "$GITHUB_ENV"
+            echo "::notice::Skipping the Vercel CLI deployment: set VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID to enable it. The Vercel Git integration still deploys every push."
           fi
 
       - name: Find Previous Production Deployment
         id: rollback-target
-        if: steps.environment.outputs.target_environment == 'production'
+        if: env.VERCEL_READY == 'true' && steps.environment.outputs.target_environment == 'production'
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
@@ -188,11 +190,13 @@ jobs:
           echo "rollback_target_url=$rollback_target_url" >> "$GITHUB_OUTPUT"
 
       - name: Pull Vercel Project Settings
+        if: env.VERCEL_READY == 'true'
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: npx --yes vercel@66.6.0 pull --yes --environment="${{ steps.environment.outputs.target_environment }}"
 
       - name: Build Vercel Deployment
+        if: env.VERCEL_READY == 'true'
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           NEXT_PUBLIC_STELLAR_NETWORK: ${{ steps.environment.outputs.target_environment == 'production' && 'mainnet' || 'testnet' }}
@@ -207,6 +211,7 @@ jobs:
 
       - name: Deploy to Vercel
         id: deploy
+        if: env.VERCEL_READY == 'true'
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
@@ -224,6 +229,7 @@ jobs:
 
   canary-smoke:
     name: Post-Deployment Playwright Canary
+    if: needs.deploy-edge.outputs.deployment_url != ''
     needs: deploy-edge
     runs-on: ubuntu-latest
     defaults:
