@@ -171,6 +171,9 @@ jobs:
       - name: Run Frontend Playwright E2E Integration Tests
         env:
           PLAYWRIGHT_BASE_URL: http://localhost:3005
+          NEXT_PUBLIC_E2E_MOCK_WALLET: "true"
+          AUTH_SECRET: "test-secret-at-least-32-characters-long-for-authjs"
+          NEXTAUTH_SECRET: "test-secret-at-least-32-characters-long-for-authjs"
         run: |
           cd frontend
           # Start dev server in background (CI mode skips turbo rebuild)
