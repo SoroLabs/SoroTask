@@ -176,6 +176,10 @@ jobs:
           NEXTAUTH_SECRET: "test-secret-at-least-32-characters-long-for-authjs"
         run: |
           cd frontend
+          # Write env vars that Next.js dev server needs
+          echo "NEXT_PUBLIC_E2E_MOCK_WALLET=true" > .env.local
+          echo "AUTH_SECRET=$AUTH_SECRET" >> .env.local
+          echo "NEXTAUTH_SECRET=$NEXTAUTH_SECRET" >> .env.local
           # Start dev server in background (CI mode skips turbo rebuild)
           export PATH="/opt/homebrew/opt/node@22/bin:$PATH"
           npm run dev -- -p 3005 > /tmp/next-dev-e2e.log 2>&1 &
@@ -197,6 +201,7 @@ jobs:
           npx playwright install --with-deps chromium
           npx playwright test --project=chromium
           kill $DEV_PID 2>/dev/null || true
+          rm -f .env.local
 
       - name: Collect Service Logs
         if: failure()
