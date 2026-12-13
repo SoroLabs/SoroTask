@@ -169,10 +169,31 @@ jobs:
           node scripts/run-e2e-integration.js
 
       - name: Run Frontend Playwright E2E Integration Tests
+        env:
+          PLAYWRIGHT_BASE_URL: http://localhost:3005
         run: |
           cd frontend
+          # Start dev server in background (CI mode skips turbo rebuild)
+          export PATH="/opt/homebrew/opt/node@22/bin:$PATH"
+          npm run dev -- -p 3005 > /tmp/next-dev-e2e.log 2>&1 &
+          DEV_PID=$!
+          # Wait for dev server to be ready
+          for i in {1..60}; do
+            if curl -s -o /dev/null http://localhost:3005/ 2>/dev/null; then
+              echo "Frontend dev server ready!"
+              break
+            fi
+            if [ "$i" -eq 60 ]; then
+              echo "::error::Frontend dev server not ready after 30s"
+              cat /tmp/next-dev-e2e.log | tail -20
+              kill $DEV_PID 2>/dev/null
+              exit 1
+            fi
+            sleep 2
+          done
           npx playwright install --with-deps chromium
-          npx playwright test
+          npx playwright test --project=chromium
+          kill $DEV_PID 2>/dev/null || true
 
       - name: Collect Service Logs
         if: failure()
