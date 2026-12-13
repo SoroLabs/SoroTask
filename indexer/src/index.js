@@ -503,11 +503,22 @@ async function poll() {
 
     updateLedgerMetrics(Number(cursor), Number(networkHead));
 
-    const response = await rpc.getEvents({
-      startLedger: Number(startLedgerToUse),
-      filters: [{ type: "contract", contractIds: [CONTRACT_ID] }],
-      limit: 200,
-    });
+    let response;
+    try {
+      response = await rpc.getEvents({
+        startLedger: Number(startLedgerToUse),
+        filters: [{ type: "contract", contractIds: [CONTRACT_ID] }],
+        limit: 200,
+      });
+    } catch (fetchErr) {
+      console.error(`Error fetching events: ${fetchErr.message}`);
+      return;
+    }
+
+    if (!response || !response.events) {
+      console.error("Error fetching events: invalid response from RPC");
+      return;
+    }
 
     // Validate ledger hashes for reorg detection (Issue #1065)
     const ledgerHashes = new Map();
