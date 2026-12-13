@@ -6,7 +6,20 @@ test("deployed task page loads and completes the wallet connection flow", async 
   const deploymentURL = process.env.PLAYWRIGHT_BASE_URL;
   const bypassSecret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
 
-  if (deploymentURL && bypassSecret) {
+  // This smoke test targets a real Vercel deployment (see deploy.yml's canary
+  // job, which sets PLAYWRIGHT_BASE_URL to the deployment and provides the
+  // protection bypass secret). The multi-service integration run also sets
+  // PLAYWRIGHT_BASE_URL, but to the local dev server, where the app is
+  // exercised by the mock-wallet suites instead — so skip anything localhost.
+  const isDeployed = Boolean(
+    deploymentURL && !/^https?:\/\/(localhost|127\.0\.0\.1)/.test(deploymentURL),
+  );
+  test.skip(
+    !isDeployed,
+    "Requires PLAYWRIGHT_BASE_URL pointing at a deployed environment.",
+  );
+
+  if (isDeployed && bypassSecret) {
     const deploymentOrigin = new URL(deploymentURL).origin;
     await page.route("**/*", async (route) => {
       const requestURL = new URL(route.request().url());

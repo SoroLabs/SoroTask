@@ -13,6 +13,24 @@ async function dismissTourIfVisible(page: import('@playwright/test').Page) {
 
 test.describe('SoroTask critical paths', () => {
   test.beforeEach(async ({ page }) => {
+    // Pre-dismiss the product tour. It mounts after hydration, so probing for
+    // it immediately after navigation is racy and it can overlay the wallet
+    // and form controls mid-test.
+    await page.addInitScript(() => {
+      try {
+        window.localStorage.setItem(
+          'sorotask_product_tour_state',
+          JSON.stringify({
+            completed: true,
+            dismissed: true,
+            currentStep: 0,
+            rewardClaimed: true,
+          }),
+        );
+      } catch {
+        /* ignore */
+      }
+    });
     await page.goto('/tasks/create');
     await dismissTourIfVisible(page);
   });

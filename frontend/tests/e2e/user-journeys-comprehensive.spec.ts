@@ -11,14 +11,11 @@ import {
 test.describe("Enterprise E2E Suite: Critical User Journeys & Edge Cases", () => {
   test.beforeEach(async ({ page }) => {
     await mockSorobanRpc(page);
-    // Start each journey from a clean client state for deterministic tour/wallet behavior.
-    await page.addInitScript(() => {
-      try {
-        window.localStorage.clear();
-      } catch {
-        /* ignore */
-      }
-    });
+    // Each Playwright test runs in a fresh browser context, so localStorage is
+    // already empty at the start of a journey. We intentionally do NOT clear it
+    // on every navigation: the tour persistence journeys reload the page and
+    // assert that completion/dismissal survives, which a per-navigation clear
+    // would wipe out.
   });
 
   // Dismiss the auto-starting product tour when it would block interactions.
