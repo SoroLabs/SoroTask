@@ -568,7 +568,13 @@ async function poll() {
     // INSERT OR IGNORE, so the UNIQUE constraint dedups and nothing is stored
     // twice.
     if (response.events.length > 0) {
-      const parsedBatch = await parallelLedgerParser.parseBatch(response.events);
+      let parsedBatch;
+      try {
+        parsedBatch = await parallelLedgerParser.parseBatch(response.events);
+      } catch (parseErr) {
+        console.error(`Error parsing event batch:`, parseErr.message);
+        parsedBatch = [];
+      }
       await parallelLedgerParser.batchWriteToDb(db, parsedBatch, CONTRACT_ID);
     }
 
