@@ -573,7 +573,11 @@ async function poll() {
     }
 
     for (const event of response.events) {
-      await handleEvent(event);
+      try {
+        await handleEvent(event);
+      } catch (handleErr) {
+        console.error(`Error handling event at ledger ${event.ledgerSequence}:`, handleErr.message);
+      }
       touchedLedgers.add(event.ledgerSequence);
       cursor = event.ledger.toString(); // Update cursor to the last event's ledger
       updateLedgerMetrics(Number(cursor), Number(networkHead));
